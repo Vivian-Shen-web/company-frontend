@@ -30,7 +30,7 @@ const whatsappLink =
         </button>
         <a class="whatsapp-pill" :href="whatsappLink" target="_blank" rel="noopener">
           <img class="whatsapp-pill__icon" :src="asset('cta-phone.svg')" alt="" />
-          Whats APP
+          WhatsApp
         </a>
       </div>
     </div>

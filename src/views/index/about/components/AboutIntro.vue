@@ -31,7 +31,7 @@ const introPoints = [
         </p>
         <ul class="about-intro__points">
           <li v-for="point in introPoints" :key="point">
-            <img :src="asset('u1212.svg')" alt="" />
+            <img :src="asset('about-check.svg')" alt="" />
             {{ point }}
           </li>
         </ul>

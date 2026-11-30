@@ -34,7 +34,7 @@ const whatsappLink =
             target="_blank"
             rel="noopener"
           >
-            <img class="shorts-cta__icon" :src="asset('cta-phone.svg')" alt="" />Whats APP
+            <img class="shorts-cta__icon" :src="asset('shorts-whatsapp.svg')" alt="" />WhatsApp
           </a>
         </div>
       </div>

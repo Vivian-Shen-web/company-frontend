@@ -12,13 +12,6 @@ defineOptions({
 
 const qsdStore = useQsdStore()
 
-const popularPosts = [
-  'Your Monthly Expenses Are All Over the Map. Here Is How to Fix That.',
-  'Electric Tricycle Telematics and IoT Integration Guide.',
-  'Electric Tricycle Charging at Home and Workplace Guide.',
-  'Electric Tricycle Load Capacity: How to Set a Safe Working Limit.'
-]
-
 const email = ref('')
 const subscribed = ref(false)
 const submitting = ref(false)
@@ -42,17 +35,6 @@ const subscribe = async () => {
 
 <template>
   <aside class="blog-side">
-    <div class="blog-side__card blog-popular">
-      <h3>POPULAR POSTS</h3>
-      <span class="blog-side__rule" />
-      <ol>
-        <li v-for="(post, index) in popularPosts" :key="post">
-          <span class="blog-popular__num">{{ index + 1 }}</span>
-          <p>{{ post }}</p>
-        </li>
-      </ol>
-    </div>
-
     <div class="blog-side__card blog-newsletter">
       <h3>NEWSLETTER</h3>
       <span class="blog-side__rule" />
@@ -73,8 +55,8 @@ const subscribe = async () => {
 
     <div class="blog-side__card blog-contact">
       <div class="blog-contact__icon">
-        <img :src="asset('u1663.svg')" alt="" />
-        <img class="blog-contact__arc" :src="asset('u1662.svg')" alt="" />
+        <img :src="asset('blog-contact-icon.svg')" alt="" />
+        <img class="blog-contact__arc" :src="asset('blog-contact-arc.svg')" alt="" />
       </div>
       <h3>Contact Us</h3>
       <p>Get expert advice on model selection, customisation and fleet solutions.</p>

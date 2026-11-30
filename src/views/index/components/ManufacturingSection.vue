@@ -7,23 +7,44 @@ defineOptions({
 </script>
 
 <template>
-  <section class="manufacture-section">
-    <img class="manufacture-bg" :src="asset('u56.png')" alt="" />
-    <div class="page-shell manufacture-content">
-      <p class="eyebrow">ENGINEERING &amp; MANUFACTURING</p>
+  <section class="home-manufacturing">
+    <img class="home-manufacturing__bg" :src="asset('home-manufacturing.png')" alt="" />
+    <div class="page-shell home-manufacturing__content">
+      <p class="home-manufacturing__eyebrow">ENGINEERING &amp; MANUFACTURING</p>
       <h2>Engineering &amp; manufacturing<br />at scale</h2>
-      <p>
-        Advanced R&amp;D, modern facilities and a commitment to quality help us deliver reliable
-        electric three-wheelers for India and global markets.
+      <p class="home-manufacturing__copy">
+        Advanced R&amp;D capabilities, modern production facilities and commitment to quality help
+        us supply reliable electric vehicles for India and global markets.
       </p>
-      <div class="manufacture-metrics">
-        <span><strong>50,000+</strong>sets per month capacity</span>
-        <span><strong>4</strong>advanced process facilities</span>
-        <span><strong>OEM &amp; custom</strong>solutions</span>
+      <div class="home-manufacturing__footer">
+        <div class="home-manufacturing__metrics">
+          <span class="home-metric">
+            <strong>50,000+</strong>
+            <small>sets per month capacity</small>
+          </span>
+          <img
+            class="home-manufacturing__metric-divider"
+            :src="asset('home-divider-v.svg')"
+            alt=""
+          />
+          <span class="home-metric">
+            <strong>4</strong>
+            <small>advanced process<br />facilities</small>
+          </span>
+          <img
+            class="home-manufacturing__metric-divider"
+            :src="asset('home-divider-v.svg')"
+            alt=""
+          />
+          <span class="home-metric home-metric--wide">
+            <b>OEM &amp; custom</b>
+            <b>solutions</b>
+          </span>
+        </div>
+        <RouterLink class="home-manufacturing__button" to="/factory">
+          Explore manufacturing <span>→</span>
+        </RouterLink>
       </div>
-      <RouterLink class="ghost-pill ghost-pill--cyan" to="/factory"
-        >Explore manufacturing →</RouterLink
-      >
     </div>
   </section>
 </template>

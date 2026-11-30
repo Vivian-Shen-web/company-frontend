@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { asset } from '@/services/qsd/qsdData'
+
 defineOptions({
   name: 'BlogArticle'
 })
@@ -6,81 +8,120 @@ defineOptions({
 
 <template>
   <article class="blog-article">
-    <h2>Ideas. Technology. Tomorrow's mobility.</h2>
-    <p>
-      Electric and gasoline tricycles can serve similar routes, but their costs and operating
-      constraints come from different systems. Your comparison should use equivalent payload,
-      seating, speed, route, climate, service hours, and destination approvals before it compares
-      price. This guide shows fleet buyers and distributors how to calculate ownership cost, test
-      performance, assess infrastructure, and choose the better fit for a defined operation.
+    <div class="blog-article__meta">
+      <img :src="asset('blog-clock.svg')" alt="" />
+      <span>September 30, 2026 / By kavinhou</span>
+    </div>
+
+    <p class="blog-article__lead">
+      Battery incidents are uncommon when an electric tricycle uses a matched pack, charger, BMS,
+      wiring system, and operating procedure. However, a damaged or mismanaged battery can escalate
+      quickly, so fleet buyers need controls that start before shipment and continue through
+      charging, storage, inspection, and incident response. This guide explains what you should
+      specify, what your operators should watch for, and when a vehicle must be taken out of
+      service.
     </p>
 
-    <h2>Compare Equivalent Vehicles and Services</h2>
+    <h2>Why Battery Fire Risk Needs a System-Level Approach</h2>
     <p>
-      Begin with the work the vehicle must complete. Record passenger or cargo mass, body
-      dimensions, daily distance, gradients, road surface, traffic, target speed, stops, operating
-      hours, climate, and required reserve. Then compare electric and gasoline vehicles that meet
-      the same vehicle category, payload, axle, tire, brake, seating, and approval requirements.
-    </p>
-    <p>
-      A low-cost gasoline model and a higher-capacity electric model are not a useful pair if they
-      carry different loads or operate at different speeds. The same problem occurs when one
-      quotation includes a battery, charger, enclosed body, and local documentation while the other
-      omits them. Normalize the specification and commercial terms before you compare purchase price
-      or operating cost.
+      An electric-tricycle battery does not operate alone. Cells, busbars, fuses, contactors, the
+      battery-management system, charger, vehicle controller, connectors, cable routing, enclosure,
+      and cooling or ventilation all affect safety. A good cell cannot compensate for a charger with
+      the wrong voltage, a loose high-current terminal, or an enclosure that allows water to reach
+      live parts.
     </p>
 
-    <h2>Build a Local Total Cost of Ownership Model</h2>
+    <div class="blog-article__block">
+      <h3>What thermal runaway means</h3>
+      <p>
+        Thermal runaway is a self-heating chain reaction inside a lithium-ion cell. It can begin
+        after an internal defect, crushing, penetration, an external short circuit, excessive heat,
+        severe overcharge, or another condition that damages the cell. Heat from one cell may then
+        affect adjacent cells, creating smoke, flammable gas, fire, repeated venting, or delayed
+        reignition.
+      </p>
+      <p>
+        A BMS reduces risk by monitoring voltage, current, and temperature, but it cannot correct
+        every mechanical defect or installation error. Therefore, buyers should evaluate both the
+        battery design and the way the pack integrates with the complete vehicle.
+      </p>
+    </div>
+
+    <div class="blog-article__block">
+      <h3>Lead-acid batteries are not risk-free</h3>
+      <p>
+        Lead-acid batteries do not normally behave like lithium-ion packs during thermal runaway,
+        yet they can release hydrogen while charging, cause electrical arcing, leak corrosive
+        electrolyte, and deliver very high short-circuit current. Ventilation, correctly rated
+        protection, insulated tools, and charger matching still matter. Your emergency plan should
+        address the chemistry actually used in the fleet instead of assuming one universal response.
+      </p>
+    </div>
+
+    <figure>
+      <img
+        :src="asset('blog-article-1.png')"
+        alt="Thermal inspection of an electric tricycle battery pack"
+      />
+      <figcaption>
+        Figure 1. Thermal inspection can reveal abnormal heating at the pack, connectors, cables, or
+        charger before a vehicle returns to service.
+      </figcaption>
+    </figure>
+
+    <h2>Recognize Early Warning Signs</h2>
     <p>
-      Total cost of ownership combines acquisition, import, financing, energy or fuel, maintenance,
-      tyres, batteries, downtime, infrastructure, insurance, permits, taxes, resale, and disposal
-      over a defined period. State the analysis distance and years because a high-use delivery fleet
-      and a seasonal site vehicle will not recover fixed costs at the same rate. Keep taxes,
-      incentives, and tariffs separate because they can change by market and buyer category.
+      Operators should not wait for flames before reporting a battery problem. Add the following
+      signs to the daily inspection and teach drivers that stopping early protects the vehicle, the
+      depot, and nearby people.
     </p>
 
-    <h2>Calculate Energy and Fuel Cost from Measured Use</h2>
+    <figure>
+      <img
+        :src="asset('blog-article-2.png')"
+        alt="Battery warning signs and immediate fleet actions"
+      />
+    </figure>
+
     <p>
-      For the electric vehicle, record electricity drawn from the wall after a representative loaded
-      route. Wall energy includes charger losses and gives the clearest basis for the site
-      electricity bill. Multiply kilowatt-hours per route by the applicable tariff, then include
-      demand charges or time-of-use rates when the local bill applies them.
-    </p>
-    <p>
-      For the gasoline vehicle, refill by a consistent method and record the fuel used over the same
-      route and operating mass. Multiply litres or gallons by the local price and include travel,
-      queueing, or staff time required for refuelling. Repeat both tests across several days so one
-      unusual traffic or weather result does not set the budget.
+      Temperature comparisons are most useful under the same load and ambient conditions. A single
+      warm reading does not identify the root cause, while a repeatable hot spot often points to
+      resistance, poor contact, cell imbalance, or inadequate cooling.
     </p>
 
-    <h2>Compare Route Performance</h2>
-    <p>
-      Electric motors can deliver strong torque from low speed, but vehicle acceleration still
-      depends on motor and controller limits, battery voltage under load, gear ratio, wheel size,
-      operating mass, and traction. A gasoline engine depends on its torque curve, transmission,
-      gearing, and clutch or converter behavior. Neither powertrain should be judged from rated
-      power alone.
-    </p>
-    <p>
-      Test both vehicles on the steepest planned grade at the maximum operating mass. Record
-      starting ability, sustained speed, braking, steering, component temperatures, warnings, and
-      recovery after repeated climbs. A short demonstration may hide thermal derating, clutch heat,
-      brake fade, or battery voltage drop that appears during a full shift.
-    </p>
+    <h2>Common Causes and How to Control Them</h2>
 
-    <h2>Model Battery and Engine Life Without Fixed Promises</h2>
-    <p>
-      Battery life varies with chemistry, temperature, depth of discharge, charge rate, storage,
-      balancing, vibration, and the route duty cycle. Engine life also varies with load, speed,
-      cooling, fuel and lubricant quality, maintenance, and operating environment. Use supplier
-      warranty terms, test records, service history, and a conservative replacement scenario for
-      each system.
-    </p>
-    <p>
-      Track cost per available vehicle-day as well as cost per kilometre. A lower energy bill cannot
-      compensate for repeated missed departures, and a familiar engine does not guarantee better
-      availability. Include planned service time, unplanned repair time, recovery, and
-      substitute-vehicle cost in the comparison.
-    </p>
+    <div class="blog-article__block">
+      <h3>Pack design and vehicle integration</h3>
+      <p>
+        The supplier should match the pack voltage, discharge current, peak current, connector
+        rating, cable size, fuse strategy, enclosure protection, mounting method, charger profile,
+        and controller settings. Ask for a wiring diagram, protection settings, connector part
+        numbers, and the approved battery/charger combination for your exact vehicle configuration.
+      </p>
+      <p>
+        Mechanical integration matters as much as electrical matching. The enclosure needs secure
+        mounting, protection from cargo impact and road debris, controlled cable bend radius, strain
+        relief, and a service method that does not damage seals. If the tricycle will operate in
+        heavy rain, flooding, salt, dust, or extreme heat, state those conditions in the purchase
+        specification.
+      </p>
+    </div>
+
+    <div class="blog-article__block">
+      <h3>Operating and service errors</h3>
+      <p>
+        Risk rises when a fleet uses an unapproved charger, bypasses a fuse or BMS function, repairs
+        high-current wiring with unsuitable parts, charges a recently damaged pack, or continues
+        using a battery after repeated alarms. Loose terminals can also create resistance and heat
+        even when the battery cells remain healthy.
+      </p>
+      <p>
+        Set clear authorization levels. Drivers can complete visual checks and report alarms, while
+        trained technicians handle pack isolation, electrical measurements, connector replacement,
+        firmware, and high-voltage or high-current work. Record every battery change so the vehicle,
+        pack, charger, and service history remain traceable.
+      </p>
+    </div>
   </article>
 </template>

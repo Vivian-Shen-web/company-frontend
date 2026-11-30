@@ -87,7 +87,7 @@ const manufacturingFeatures = [
     label: 'Press shop',
     icon: {
       width: 38,
-      height: 37,
+      height: 34,
       parts: [
         { src: 'u1179.svg', left: 5, top: 15, width: 27, height: 3 },
         { src: 'u1180.svg', left: 5, top: 0, width: 30, height: 32 },
@@ -215,7 +215,7 @@ const partnershipItems = [
 const whyItems = [
   {
     title: 'High-speed L5 platform',
-    copy: 'Faster mobility for higher productivity and better business outcomes.',
+    copy: 'Faster mobility for higher\nproductivity and better\nbusiness outcomes.',
     icon: {
       width: 112,
       height: 110,
@@ -227,7 +227,7 @@ const whyItems = [
   },
   {
     title: 'Long-range lithium battery',
-    copy: 'More range, less downtime, maximum efficiency.',
+    copy: 'More range, less downtime,\nmaximum efficiency.',
     icon: {
       width: 83,
       height: 120,
@@ -240,7 +240,7 @@ const whyItems = [
   },
   {
     title: 'Lower running cost per km',
-    copy: 'Save more every kilometer with electric power.',
+    copy: 'Save more every kilometer\nwith electric power.',
     icon: {
       width: 96,
       height: 97,
@@ -249,7 +249,7 @@ const whyItems = [
   },
   {
     title: 'Built for tough Indian roads',
-    copy: 'Rugged design and reliable performance in all conditions.',
+    copy: 'Rugged design and reliable\nperformance in all conditions.',
     icon: {
       width: 82,
       height: 95,
@@ -261,12 +261,10 @@ const whyItems = [
   }
 ]
 
-const oemPoints = [
-  'New model development',
-  'New model development',
-  'Dedicated OEM support',
-  'Volume production.'
-]
+const oemPoints = ['New model development', 'Dedicated OEM support', 'Volume production.']
+
+const leadTime =
+  'Sample: 15–25 days. Standard full container: 25–35 days upon deposit & confirmation. Custom orders: 35–45 days. New ODM: 60–90 days. Lead time may be longer in peak season.'
 </script>
 
 <template>
@@ -276,7 +274,7 @@ const oemPoints = [
         <p class="factory-eyebrow">OUR DESIGN &amp; R&amp;D</p>
         <h2>Ideas. Technology. Tomorrow's mobility.</h2>
         <p class="factory-design__intro">
-          Our in-house design taam and experienced R&amp;D professionals work on next-generation
+          Our in-house design team and experienced R&amp;D professionals work on next-generation
           electric vehicle concepts, developing custom solutions based on your brand and market
           requirements.
         </p>
@@ -287,7 +285,7 @@ const oemPoints = [
           </li>
         </ul>
         <button class="factory-outline-btn" type="button" @click="qsdStore.openInquiry">
-          Explore our capabllities →
+          Explore our capabilities →
         </button>
       </div>
       <img class="factory-design__image" :src="asset('u1165.svg')" alt="QSD design and R&amp;D" />
@@ -301,9 +299,8 @@ const oemPoints = [
           <img :src="asset('u1170.svg')" alt="QSD manufacturing line" />
         </div>
         <aside class="factory-capacity">
-          <strong>50,000+</strong>
-          <span>sets per month</span>
-          <p>production capacity</p>
+          <strong>TAT</strong>
+          <p class="factory-capacity__note">{{ leadTime }}</p>
           <ul>
             <li v-for="feature in manufacturingFeatures" :key="feature.label">
               <span class="factory-capacity__icon">
@@ -353,7 +350,7 @@ const oemPoints = [
 
     <section class="factory-partnership" :style="{ backgroundImage: `url(${asset('u1212.png')})` }">
       <div class="page-shell factory-partnership__content">
-        <p class="factory-eyebrow">CHINA – INDIA PARTNENSHIP</p>
+        <p class="factory-eyebrow">CHINA – INDIA PARTNERSHIP</p>
         <h2>Two markets. One vision.</h2>
         <p class="factory-partnership__intro">
           We bring China's manufacturing depth and engineering excellence together with India's
@@ -418,7 +415,7 @@ const oemPoints = [
           </button>
           <a class="whatsapp-pill" :href="whatsappLink" target="_blank" rel="noopener">
             <span class="whatsapp-pill__icon" />
-            Whats APP
+            WhatsApp
           </a>
         </div>
       </div>

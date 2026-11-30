@@ -1,5 +1,6 @@
 import './styles/index.scss'
 import './styles/qsd.scss'
+import './styles/vehicle-detail.scss'
 
 import { createApp } from 'vue'
 

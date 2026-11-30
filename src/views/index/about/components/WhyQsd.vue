@@ -8,7 +8,7 @@ defineOptions({
 const whyPoints = [
   {
     title: 'Fully Enclosed Cabin Design',
-    copy: 'Comfortable, safe and weather resistant for more application scenarios.',
+    copy: 'Comfortable, safe and weather-resistant for more application scenarios.',
     width: 61,
     height: 69,
     parts: [{ src: asset('icon-cabin.svg'), x: 0, y: 0 }]
@@ -50,7 +50,7 @@ const whyPoints = [
     parts: [{ src: asset('icon-export.svg'), x: 0, y: 0 }]
   },
   {
-    title: 'After-Sales Parts Backup',
+    title: 'After-Sales Parts Support',
     copy: 'Full range of spare parts support and professional technical guidance.',
     width: 65,
     height: 72,

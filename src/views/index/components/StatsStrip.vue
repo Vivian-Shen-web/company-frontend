@@ -5,86 +5,78 @@ defineOptions({
   name: 'StatsStrip'
 })
 
-interface StatOverlay {
-  icon: string
-  left: number
-  top: number
-  width: number
-  height: number
-}
-
 interface StatItem {
   icon: string
   width: number
   height: number
-  overlay?: StatOverlay
+  overlay?: { icon: string; left: number; top: number; width: number; height: number }
   title: string
-  firstLine: string
-  secondLine: string
+  copy: string
 }
 
 const stats: StatItem[] = [
   {
-    icon: 'u28.svg',
+    icon: 'home-stat-1.svg',
     width: 64,
     height: 60,
     title: '25+ years',
-    firstLine: 'Sound Supply Chain',
-    secondLine: 'Ecosystem'
+    copy: 'Sound Supply Chain\nEcosystem'
   },
   {
-    icon: 'u391.svg',
+    icon: 'home-stat-2.svg',
     width: 60,
     height: 65,
     title: 'ODM & R&D',
-    firstLine: 'Market-demand-driven',
-    secondLine: 'customized innovation'
+    copy: 'Market-demand-driven customized\ninnovation'
   },
   {
-    icon: 'u37.svg',
+    icon: 'home-stat-3.svg',
     width: 52,
     height: 60,
-    title: '48 Hours',
-    firstLine: 'Responsive After-sales',
-    secondLine: 'Services'
+    title: '48 Hours TAT',
+    copy: 'Efficient after-sales closed-loop\nresponse'
   },
   {
-    icon: 'u32.svg',
+    icon: 'home-stat-4.svg',
     width: 60,
     height: 60,
-    overlay: { icon: 'u33.svg', left: 6, top: 10, width: 45, height: 46 },
-    title: 'Over 2 Million Units',
-    firstLine: 'Exported to more than 30',
-    secondLine: 'countries worldwide'
+    overlay: { icon: 'home-stat-4b.svg', left: 6, top: 10, width: 45, height: 46 },
+    title: 'Over 2 Million',
+    copy: 'Vehicles plying on the roads of More\nthan 30 Countries Worldwide'
   }
 ]
 </script>
 
 <template>
-  <section class="stats-strip">
-    <div v-for="stat in stats" :key="stat.title" class="stat-card">
-      <span class="stat-icon">
-        <img
-          class="stat-icon__base"
-          :src="asset(stat.icon)"
-          :style="{ width: `${stat.width}px`, height: `${stat.height}px` }"
-          alt=""
-        />
-        <img
-          v-if="stat.overlay"
-          class="stat-icon__overlay"
-          :src="asset(stat.overlay.icon)"
-          :style="{
-            left: `${stat.overlay.left}px`,
-            top: `${stat.overlay.top}px`,
-            width: `${stat.overlay.width}px`,
-            height: `${stat.overlay.height}px`
-          }"
-          alt=""
-        />
-      </span>
-      <strong>{{ stat.title }}</strong>
-      <span>{{ stat.firstLine }}<br />{{ stat.secondLine }}</span>
+  <section class="home-stats">
+    <div class="page-shell home-stats__inner">
+      <div v-for="(stat, index) in stats" :key="stat.title" class="home-stat">
+        <span class="home-stat__icon">
+          <img
+            class="home-stat__icon-base"
+            :src="asset(stat.icon)"
+            :style="{ width: `${stat.width}px`, height: `${stat.height}px` }"
+            alt=""
+          />
+          <img
+            v-if="stat.overlay"
+            class="home-stat__icon-overlay"
+            :src="asset(stat.overlay.icon)"
+            :style="{
+              left: `${stat.overlay.left}px`,
+              top: `${stat.overlay.top}px`,
+              width: `${stat.overlay.width}px`,
+              height: `${stat.overlay.height}px`
+            }"
+            alt=""
+          />
+        </span>
+        <div class="home-stat__copy">
+          <strong>{{ stat.title }}</strong>
+          <p>{{ stat.copy }}</p>
+        </div>
+        <span v-if="index < stats.length - 1" class="home-stat__divider" aria-hidden="true" />
+      </div>
     </div>
   </section>
 </template>

@@ -1,47 +1,67 @@
 <script setup lang="ts">
+import { Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+
 import { asset } from '@/services/qsd/qsdData'
+import type { VehicleDetailContent } from '@/services/qsd/vehicleDetailData'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
 
 defineOptions({
   name: 'SuccessStories'
 })
 
-const stories = [
-  {
-    title: 'Nepal · Community Mobility',
-    description: 'Serving local communities with reliable and affordable passenger transport.',
-    image: asset('u5.png')
-  },
-  {
-    title: 'India · Urban Shuttle Project',
-    description:
-      'Delivered a fleet of QSD SUN1+3 for a local transport operator, improving last-mile connectivity and cost efficiency.',
-    image: asset('u13.png')
-  },
-  {
-    title: 'Bangladesh · Campus Transport',
-    description:
-      'Used for campus and industrial park shuttle services, providing safe, quiet and cost-effective mobility.',
-    image: asset('u463.png')
-  }
-]
+defineProps<{
+  content: VehicleDetailContent
+}>()
+
+const swiperModules = [Navigation]
 </script>
 
 <template>
-  <section class="detail-stories">
+  <section class="vd-stories">
     <div class="page-shell">
-      <h2 class="detail-section-title">Success Stories</h2>
-      <p class="detail-section-subtitle">
-        Real deployments, real impact. See how QSD vehicles create value for our customers in
-        different markets.
+      <h2 class="vd-title">Success Stories</h2>
+      <span class="vd-title__rule" />
+      <p class="vd-title__subtitle">
+        Real deployments, real impact. See how QSD vehicles create<br />
+        value for our customers in different markets.
       </p>
-      <div class="stories-grid">
-        <article v-for="story in stories" :key="story.title" class="story-card">
-          <img :src="story.image" :alt="story.title" />
-          <div class="story-card__body">
-            <h3>{{ story.title }}</h3>
-            <p>{{ story.description }}</p>
-          </div>
-        </article>
+
+      <div class="vd-stories__carousel">
+        <button
+          class="vd-stories__arrow vd-stories__arrow--prev"
+          type="button"
+          aria-label="Previous"
+        >
+          <img :src="asset('u297.svg')" alt="" />
+        </button>
+        <Swiper
+          class="vd-stories__swiper"
+          :modules="swiperModules"
+          :slides-per-view="3"
+          :space-between="31"
+          :navigation="{
+            prevEl: '.vd-stories__arrow--prev',
+            nextEl: '.vd-stories__arrow--next'
+          }"
+        >
+          <SwiperSlide v-for="story in content.stories" :key="story.title">
+            <article class="vd-story">
+              <div class="vd-story__image">
+                <img :src="story.image" alt="" />
+              </div>
+              <div class="vd-story__body">
+                <h3>{{ story.title }}</h3>
+                <p>{{ story.description }}</p>
+              </div>
+            </article>
+          </SwiperSlide>
+        </Swiper>
+        <button class="vd-stories__arrow vd-stories__arrow--next" type="button" aria-label="Next">
+          <img :src="asset('u297.svg')" alt="" />
+        </button>
       </div>
     </div>
   </section>

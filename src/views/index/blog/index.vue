@@ -16,7 +16,15 @@ defineOptions({
     <section class="blog-body page-shell">
       <BlogList />
       <BlogSidebar />
+      <div class="blog-pagination">
+        <span class="is-active">1</span>
+        <span>2</span>
+        <span class="blog-pagination__next">→</span>
+      </div>
     </section>
-    <QsdBottomCta title="Get expert advice and a customised solution for your market." />
+    <QsdBottomCta
+      class="blog-cta"
+      title="Get expert advice and a customised solution for your market."
+    />
   </QsdLayout>
 </template>

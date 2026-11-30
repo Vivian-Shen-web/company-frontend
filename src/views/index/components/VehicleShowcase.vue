@@ -1,191 +1,313 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import { asset } from '@/services/qsd/qsdData'
-import { useQsdStore } from '@/stores/modules/qsd'
 
 defineOptions({
   name: 'VehicleShowcase'
 })
 
-const qsdStore = useQsdStore()
-
-interface HighlightTile {
+interface ShowcaseSpec {
   label: string
   value: string
-  icon: string
-  width: number
-  height: number
-  overlay?: { icon: string; width: number; height: number; left: number; top: number }
+}
+
+interface ShowcaseCar {
+  name: string
+  description: string
+  image: string
+  specs: ShowcaseSpec[]
+  detailId: string
 }
 
 interface ShowcaseCategory {
   key: string
-  label: string
   icon: string
-  vehicleId: string
-  images: string[]
-  tiles: HighlightTile[]
+  cars: ShowcaseCar[]
 }
 
 const showcaseCategories: ShowcaseCategory[] = [
   {
     key: '3W Passenger',
-    label: '3W Passenger',
-    icon: 'cat-passenger.svg',
-    vehicleId: 'sun-13',
-    images: ['u61.png', 'u62.png', 'u63.png', 'u64.png', 'u65.png'],
-    tiles: [
+    icon: 'home-tab-3wp.svg',
+    cars: [
       {
-        label: 'Motor',
-        value: '72V4Kw',
-        icon: 'hl-motor.svg',
-        width: 51,
-        height: 39,
-        overlay: { icon: 'hl-motor-2.svg', width: 26, height: 15, left: 7, top: 6 }
+        name: 'QSD-Sun 1+3',
+        description: 'Driver + 3 passenger tricycle.',
+        image: 'home-car-p1.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '55km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Seats', value: '1+3' }
+        ]
       },
-      { label: 'Range', value: '80-100kms', icon: 'hl-range.svg', width: 44, height: 29 },
-      { label: 'Battery', value: '72V120Ah', icon: 'hl-battery.svg', width: 54, height: 54 },
       {
-        label: 'Top Speed',
-        value: '50-55km/h',
-        icon: 'hl-speed.svg',
-        width: 50,
-        height: 41,
-        overlay: { icon: 'hl-speed-2.svg', width: 13, height: 12, left: 21, top: 18 }
+        name: 'QSD-Drop UP1.2',
+        description: 'Driver + 6 passenger tricycle.',
+        image: 'home-car-p2.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '50km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Seats', value: '1+4/6' }
+        ]
+      },
+      {
+        name: 'QSD-Storm MINI 1.1',
+        description: 'Driver + 2 passenger tricycle.',
+        image: 'home-car-p3.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '50km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Seats', value: '1+3' }
+        ]
       }
     ]
   },
   {
     key: '3W Cargo',
-    label: '3W Cargo',
-    icon: 'cat-cargo.svg',
-    vehicleId: 'sun-cargo',
-    images: ['u104.png'],
-    tiles: [
+    icon: 'home-tab-3wc.svg',
+    cars: [
       {
-        label: 'Motor',
-        value: '60V4Kw',
-        icon: 'hl-motor.svg',
-        width: 51,
-        height: 39,
-        overlay: { icon: 'hl-motor-2.svg', width: 26, height: 15, left: 7, top: 6 }
+        name: 'QSD-Sun Loader',
+        description: 'Driver + cargo load tricycle.',
+        image: 'home-car-c1.png',
+        detailId: 'sun-cargo',
+        specs: [
+          { label: 'Top speed', value: '40km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Loading cp', value: '≤1000kg' }
+        ]
       },
-      { label: 'Range', value: '100+kms', icon: 'hl-range.svg', width: 44, height: 29 },
-      { label: 'Battery', value: '60V 100Ah', icon: 'hl-battery.svg', width: 54, height: 54 },
       {
-        label: 'Top Speed',
-        value: '≤50km/h',
-        icon: 'hl-speed.svg',
-        width: 50,
-        height: 41,
-        overlay: { icon: 'hl-speed-2.svg', width: 13, height: 12, left: 21, top: 18 }
+        name: 'QSD-Storm Loader',
+        description: 'Driver + cargo load tricycle.',
+        image: 'home-car-c2.png',
+        detailId: 'sun-cargo',
+        specs: [
+          { label: 'Top speed', value: '40km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Loading cp', value: '≤1000kg' }
+        ]
+      },
+      {
+        name: 'QSD-Loader 1.829',
+        description: 'Driver + cargo load tricycle.',
+        image: 'home-car-c3.png',
+        detailId: 'sun-cargo',
+        specs: [
+          { label: 'Top speed', value: '40km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Loading cp', value: '≤1500kg' }
+        ]
+      }
+    ]
+  },
+  {
+    key: '4W Cargo',
+    icon: 'home-tab-4wc.svg',
+    cars: [
+      {
+        name: 'QSD-Tiger',
+        description: 'Driver + cargo four-wheeler.',
+        image: 'home-car-f1.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '45km/h' },
+          { label: 'Range', value: '60km' },
+          { label: 'Battery', value: '72V100Ah' }
+        ]
+      },
+      {
+        name: 'QSD-Stone',
+        description: 'Driver + cargo four-wheeler.',
+        image: 'home-car-f2.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '45km/h' },
+          { label: 'Range', value: '160km' },
+          { label: 'Battery', value: '72V150Ah' }
+        ]
+      },
+      {
+        name: 'QSD-Lion',
+        description: 'Driver + cargo four-wheeler.',
+        image: 'home-car-f3.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '45km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Battery', value: '72V100Ah' }
+        ]
+      }
+    ]
+  },
+  {
+    key: '4W Passenger',
+    icon: 'home-tab-3wp.svg',
+    cars: [
+      {
+        name: 'QSD-Tiger',
+        description: 'Driver + 3 passenger four-wheeler.',
+        image: 'home-car-f1.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '45km/h' },
+          { label: 'Range', value: '60km' },
+          { label: 'Seats', value: '1+3' }
+        ]
+      },
+      {
+        name: 'QSD-Stone',
+        description: 'Driver + 3 passenger four-wheeler.',
+        image: 'home-car-f2.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '45km/h' },
+          { label: 'Range', value: '160km' },
+          { label: 'Seats', value: '1+3' }
+        ]
+      },
+      {
+        name: 'QSD-Lion',
+        description: 'Driver + 3 passenger four-wheeler.',
+        image: 'home-car-f3.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Top speed', value: '45km/h' },
+          { label: 'Range', value: '100km' },
+          { label: 'Seats', value: '1+3' }
+        ]
+      }
+    ]
+  },
+  {
+    key: '2W Electric',
+    icon: 'home-tab-2w.svg',
+    cars: [
+      {
+        name: 'QSD-Red Rice',
+        description: 'Electric two-wheeler for daily commuting.',
+        image: 'home-car-w1.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Motor', value: '1 kW' },
+          { label: 'Top Speed', value: '45km' },
+          { label: 'Battery', value: '72V20Ah' }
+        ]
+      },
+      {
+        name: 'QSD-Edge',
+        description: 'Electric two-wheeler for daily commuting.',
+        image: 'home-car-w2.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Motor', value: '1 kW' },
+          { label: 'Top Speed', value: '45km' },
+          { label: 'Battery', value: '72V20Ah' }
+        ]
+      },
+      {
+        name: 'QSD-U2',
+        description: 'Electric two-wheeler for daily commuting.',
+        image: 'home-car-w3.png',
+        detailId: 'sun-13',
+        specs: [
+          { label: 'Motor', value: '800W' },
+          { label: 'Top Speed', value: '45km' },
+          { label: 'Battery', value: '60/72V' }
+        ]
       }
     ]
   }
 ]
 
 const activeKey = ref('3W Passenger')
-const activeImage = ref(0)
+const offset = ref(0)
 
 const activeCategory = computed(
   () =>
     showcaseCategories.find((category) => category.key === activeKey.value) ?? showcaseCategories[0]
 )
-const currentImage = computed(
-  () => activeCategory.value.images[activeImage.value % activeCategory.value.images.length]
-)
+
+const visibleCars = computed(() => {
+  const cars = activeCategory.value.cars
+  return cars.map((_, index) => cars[(index + offset.value) % cars.length])
+})
 
 const selectCategory = (key: string) => {
   activeKey.value = key
-  activeImage.value = 0
+  offset.value = 0
 }
 
-const stepImage = (direction: number) => {
-  const total = activeCategory.value.images.length
-  activeImage.value = (activeImage.value + direction + total) % total
+const step = (direction: number) => {
+  const total = activeCategory.value.cars.length
+  offset.value = (offset.value + direction + total) % total
 }
-
-let autoTimer = window.setInterval(() => stepImage(1), 4000)
-
-const stopAuto = () => {
-  window.clearInterval(autoTimer)
-}
-
-onBeforeUnmount(stopAuto)
 </script>
 
 <template>
-  <section id="vehicles" class="showcase-section page-shell">
-    <h2 class="showcase-title">High-value electric vehicles, exclusive discounts on your order.</h2>
+  <section id="vehicles" class="home-showcase">
+    <div class="page-shell">
+      <h2 class="home-showcase__title">
+        High-value electric vehicles, exclusive discounts on your order.
+      </h2>
+      <img class="home-showcase__divider" :src="asset('home-divider.svg')" alt="" />
 
-    <div class="showcase-categories">
-      <button
-        v-for="category in showcaseCategories"
-        :key="category.key"
-        type="button"
-        class="showcase-category"
-        :class="{ 'is-active': activeKey === category.key }"
-        @click="selectCategory(category.key)"
-      >
-        <img :src="asset(category.icon)" :alt="category.label" />
-        <span>{{ category.label }}</span>
-      </button>
-    </div>
-
-    <div class="showcase-main" @mouseenter="stopAuto">
-      <button
-        class="showcase-arrow showcase-arrow--prev"
-        type="button"
-        aria-label="Previous"
-        @click="stepImage(-1)"
-      />
-      <div class="showcase-visual">
-        <img :src="asset(currentImage)" :alt="activeCategory.label" />
+      <div class="home-showcase__tabs">
+        <button
+          v-for="category in showcaseCategories"
+          :key="category.key"
+          type="button"
+          class="home-showcase__tab"
+          :class="{ 'is-active': activeKey === category.key }"
+          @click="selectCategory(category.key)"
+        >
+          <img :src="asset(category.icon)" alt="" />
+          <span>{{ category.key }}</span>
+        </button>
       </div>
-      <div class="showcase-panel">
-        <h3>KEY HIGHLIGHTS</h3>
-        <div class="showcase-tiles">
-          <article v-for="tile in activeCategory.tiles" :key="tile.label" class="showcase-tile">
-            <span class="showcase-tile__icon">
-              <img
-                :src="asset(tile.icon)"
-                :style="{ width: `${tile.width}px`, height: `${tile.height}px` }"
-                alt=""
-              />
-              <img
-                v-if="tile.overlay"
-                class="showcase-tile__overlay"
-                :src="asset(tile.overlay.icon)"
-                :style="{
-                  width: `${tile.overlay.width}px`,
-                  height: `${tile.overlay.height}px`,
-                  left: `${tile.overlay.left}px`,
-                  top: `${tile.overlay.top}px`
-                }"
-                alt=""
-              />
-            </span>
-            <span class="showcase-tile__copy">
-              <small>{{ tile.label }}</small>
-              <strong>{{ tile.value }}</strong>
-            </span>
+
+      <div class="home-showcase__body">
+        <button
+          class="home-showcase__arrow home-showcase__arrow--prev"
+          type="button"
+          aria-label="Previous"
+          @click="step(-1)"
+        />
+        <div class="home-showcase__cards">
+          <article
+            v-for="(car, index) in visibleCars"
+            :key="`${activeKey}-${car.name}-${index}`"
+            class="home-showcase__card"
+          >
+            <div class="home-showcase__figure">
+              <img :src="asset(car.image)" :alt="car.name" />
+            </div>
+            <div class="home-showcase__info">
+              <h3>{{ car.name }}</h3>
+              <p>{{ car.description }}</p>
+              <div class="home-showcase__specs">
+                <div v-for="spec in car.specs" :key="spec.label" class="home-showcase__spec">
+                  <strong>{{ spec.value }}</strong>
+                  <span>{{ spec.label }}</span>
+                </div>
+              </div>
+            </div>
+            <RouterLink class="home-showcase__more" :to="`/detail/${car.detailId}`"
+              >View details <span>→</span></RouterLink
+            >
           </article>
         </div>
-        <RouterLink
-          class="showcase-more"
-          :to="`/detail/${activeCategory.vehicleId}`"
-          @click="qsdStore.setActiveVehicle(activeCategory.vehicleId)"
-        >
-          Kown More
-        </RouterLink>
+        <button
+          class="home-showcase__arrow home-showcase__arrow--next"
+          type="button"
+          aria-label="Next"
+          @click="step(1)"
+        />
       </div>
-      <button
-        class="showcase-arrow showcase-arrow--next"
-        type="button"
-        aria-label="Next"
-        @click="stepImage(1)"
-      />
     </div>
   </section>
 </template>

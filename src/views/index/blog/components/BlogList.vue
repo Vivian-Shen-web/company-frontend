@@ -7,68 +7,60 @@ defineOptions({
 
 const posts = [
   {
-    title: 'Electric Tricycle Type Approval and Market Access Guide for Importers',
+    title: 'Electric Tricycle Battery Fire Risk and Thermal Runaway Prevention',
     excerpt:
-      'An electric tricycle that cannot clear customs or complete local registration cannot generate revenue, even if its technical specification is...',
-    tag: 'TYPE APPROVAL',
+      'Battery incidents are uncommon when the pack, charger, BMS and operating procedure are properly matched. Learn the controls that keep your fleet safe.',
     date: 'October 29, 2026',
-    image: asset('blog-1.png')
+    image: asset('blog-1.svg')
   },
   {
-    title: 'Electric Tricycle Telematics and IoT Integration Guide',
+    title: 'Electric Tricycle Charging Plug and Voltage Compatibility Guide',
     excerpt:
-      'How fleet operators can use telematics, GPS tracking and battery monitoring to improve utilisation and reduce downtime.',
-    tag: 'TELEMATICS',
+      'Match plugs, voltage and charging profiles to your local grid before you ship. A practical compatibility checklist for importers and fleet operators.',
     date: 'October 22, 2026',
-    image: asset('blog-2.png')
+    image: asset('blog-2.svg')
   },
   {
-    title: 'Electric Tricycle Charging at Home and Workplace Guide',
+    title: 'Electric Tricycle Tyre Punctures and Roadside Failure Prevention',
     excerpt:
-      'Practical charging setup, safety requirements and scheduling advice for passenger and cargo electric tricycles.',
-    tag: 'CHARGING',
+      'Tyre punctures are the most common roadside failure for loaded tricycles. Build a simple inspection and repair plan that keeps vehicles moving.',
     date: 'October 15, 2026',
-    image: asset('blog-3.png')
+    image: asset('blog-3.svg')
   },
   {
-    title: 'Electric Tricycle Load Capacity: How to Set a Safe Working Limit',
+    title: 'Electric Tricycle Rollback Prevention and Hill-Hold Brake Safety',
     excerpt:
-      'Understand payload ratings, axle limits and road conditions before setting daily operating loads for your fleet.',
-    tag: 'OPERATIONS',
+      'Steep ramps and heavy loads make rollback a daily risk. Understand hill-hold, brake and controller settings before you set operating rules.',
     date: 'October 8, 2026',
-    image: asset('blog-4.png')
+    image: asset('blog-4.svg')
   },
   {
-    title: 'How to Choose the Right Electric Tricycle for Urban Passenger Transport',
+    title: 'Electric Tricycle Drivetrain Wear and Failure Prevention',
     excerpt:
-      'A practical checklist covering range, seating layout, cabin comfort and after-sales support for city operations.',
-    tag: 'BUYER GUIDE',
+      'Motor, gearbox and drivetrain wear shows up long before a breakdown. Use these inspection points to plan maintenance and spare parts.',
     date: 'September 30, 2026',
-    image: asset('blog-5.png')
+    image: asset('blog-5.svg')
   },
   {
-    title: 'Spare Parts and After-Sales Planning for Importers',
+    title: 'Electric Tricycle Corrosion Prevention for Coastal Fleets',
     excerpt:
-      'Plan your initial spare-parts kit, warehouse stock and technical training to keep vehicles on the road.',
-    tag: 'AFTER-SALES',
+      'Salt, humidity and coastal air accelerate corrosion on frames and connectors. Specify the right protection and inspection routine.',
     date: 'September 22, 2026',
-    image: asset('blog-6.png')
+    image: asset('blog-6.svg')
   },
   {
-    title: 'Battery Thermal Management: Keeping Packs Safe in Hot Climates',
+    title: 'Electric Tricycle Container Loading and Packing Guide',
     excerpt:
-      'Cooling strategies, charging habits and storage practices that protect lithium packs in high-temperature markets.',
-    tag: 'BATTERY',
+      'Container loading and packing decide how many tricycles arrive undamaged. Follow these bracing, stacking and documentation checks.',
     date: 'September 15, 2026',
-    image: asset('blog-7.png')
+    image: asset('blog-7.svg')
   },
   {
-    title: 'Export Packaging and Container Loading Guide for Electric Tricycles',
+    title: 'Electric Tricycle Firmware and Controller Updates Guide',
     excerpt:
-      'Packaging standards, loading patterns and documentation checks that reduce damage and demurrage at destination.',
-    tag: 'LOGISTICS',
+      'Firmware and controller updates can improve safety and performance, but only when version control and rollback plans are in place.',
     date: 'September 8, 2026',
-    image: asset('u1618.png')
+    image: asset('blog-8.svg')
   }
 ]
 </script>
@@ -77,10 +69,13 @@ const posts = [
   <div class="blog-main">
     <div class="blog-grid">
       <article v-for="post in posts" :key="post.title" class="blog-card">
-        <img :src="post.image" :alt="post.title" loading="lazy" />
+        <RouterLink class="blog-card__media" to="/blog/detail">
+          <img :src="post.image" :alt="post.title" loading="lazy" />
+        </RouterLink>
         <div class="blog-card__body">
-          <span class="blog-card__tag">{{ post.tag }}</span>
-          <h3>{{ post.title }}</h3>
+          <h3>
+            <RouterLink to="/blog/detail">{{ post.title }}</RouterLink>
+          </h3>
           <p>{{ post.excerpt }}</p>
           <div class="blog-card__meta">
             <span class="blog-card__date">{{ post.date }}</span>
@@ -88,11 +83,6 @@ const posts = [
           </div>
         </div>
       </article>
-    </div>
-    <div class="blog-pagination">
-      <span class="is-active">1</span>
-      <span>2</span>
-      <span class="blog-pagination__next">→</span>
     </div>
   </div>
 </template>

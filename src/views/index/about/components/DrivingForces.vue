@@ -40,6 +40,7 @@ const drivingForces = [
   <section class="about-driving">
     <div class="page-shell">
       <p class="about-eyebrow">OUR DRIVING FORCES</p>
+      <span class="about-rule" aria-hidden="true"></span>
       <h2>Purpose, Mission &amp; Vision</h2>
       <div class="about-driving__grid">
         <article v-for="force in drivingForces" :key="force.title">

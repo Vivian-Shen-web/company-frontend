@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useQsdStore } from '@/stores/modules/qsd'
 import { asset } from '@/services/qsd/qsdData'
+import { useQsdStore } from '@/stores/modules/qsd'
 
 defineOptions({
   name: 'CtaSection'
@@ -12,19 +12,20 @@ const whatsappLink =
 </script>
 
 <template>
-  <section class="cta-section page-shell">
+  <section class="home-cta">
+    <span class="home-cta__divider" aria-hidden="true" />
     <h2>Ready to electrify your fleet?</h2>
     <p>
-      talk to team for partnership opportunities,dealer inquiries, custom solutions and fleet
+      talk to team for partnership opportunities,dealer inquiries,<br />custom solutions and fleet
       programs across India.
     </p>
-    <div>
-      <button class="primary-pill" type="button" @click="qsdStore.openInquiry">
-        Get Free Quote →
+    <div class="home-cta__actions">
+      <button class="home-cta__quote" type="button" @click="qsdStore.openInquiry">
+        Get Free Quote <span>→</span>
       </button>
-      <a class="whatsapp-pill" :href="whatsappLink" target="_blank" rel="noopener">
-        <img class="whatsapp-pill__icon" :src="asset('u397.svg')" alt="" />
-        Whats APP
+      <a class="home-cta__whatsapp" :href="whatsappLink" target="_blank" rel="noopener">
+        <img :src="asset('home-whatsapp.svg')" alt="" />
+        WhatsApp
       </a>
     </div>
   </section>

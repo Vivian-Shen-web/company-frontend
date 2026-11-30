@@ -1,36 +1,62 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DownloadOutlined } from '@ant-design/icons-vue'
 
-import type { VehicleModel } from '@/services/qsd/qsdData'
+import { asset, siteContact } from '@/services/qsd/qsdData'
+import type { VehicleDetailContent } from '@/services/qsd/vehicleDetailData'
 
 defineOptions({
   name: 'VehicleSpecs'
 })
 
 const props = defineProps<{
-  vehicle: VehicleModel
+  content: VehicleDetailContent
 }>()
 
-const specRows = computed(() => {
-  return {
-    ...props.vehicle.specs,
-    'Charge Voltage': '220V, 60Hz'
-  }
+const columns = computed(() => {
+  const half = Math.ceil(props.content.specs.length / 2)
+  return [props.content.specs.slice(0, half), props.content.specs.slice(half)]
 })
 </script>
 
 <template>
-  <section class="spec-section page-shell">
-    <div class="detail-spec-card">
-      <h2>TECHNICAL SPECIFICATIONS</h2>
-      <div class="spec-grid">
-        <div v-for="(value, label) in specRows" :key="label" class="spec-row">
-          <span>{{ label }}</span>
-          <strong>{{ value }}</strong>
+  <section class="vd-specs">
+    <div class="page-shell">
+      <div class="vd-specs__card">
+        <div class="vd-specs__head">
+          <h2>Technical Specifications</h2>
+          <span class="vd-specs__rule" />
+        </div>
+
+        <div class="vd-specs__grid">
+          <div v-for="(column, index) in columns" :key="index" class="vd-specs__col">
+            <div
+              v-for="(spec, row) in column"
+              :key="spec.label"
+              class="vd-specs__row"
+              :class="{ 'vd-specs__row--alt': row % 2 === 0 }"
+            >
+              <span class="vd-specs__label">{{ spec.label }}</span>
+              <span class="vd-specs__value">{{ spec.value }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vd-specs__actions">
+          <a class="vd-btn vd-btn--solid" href="#" @click.prevent>
+            <span>Download Brochure</span>
+            <img :src="asset('detail-download.svg')" alt="" />
+          </a>
+          <a
+            class="vd-btn vd-btn--whatsapp"
+            :href="siteContact.whatsapp"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>WhatsApp</span>
+            <img :src="asset('shorts-whatsapp.svg')" alt="" />
+          </a>
         </div>
       </div>
-      <button class="detail-download" type="button">Download Brochure <DownloadOutlined /></button>
     </div>
   </section>
 </template>

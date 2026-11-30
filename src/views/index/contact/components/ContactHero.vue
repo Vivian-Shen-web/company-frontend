@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import QsdBreadcrumb from '@/components/qsd/QsdBreadcrumb.vue'
 import { asset } from '@/services/qsd/qsdData'
 
 defineOptions({
@@ -8,17 +7,11 @@ defineOptions({
 </script>
 
 <template>
-  <QsdBreadcrumb current="Contact" />
-  <section class="contact-hero" :style="{ backgroundImage: `url(${asset('u880.png')})` }">
-    <div class="page-shell">
-      <h1>
-        <span>Let’s talk about your</span><br />
-        <strong>next EV project.</strong>
-      </h1>
-      <p>
-        Dealer inquiries, fleet orders, OEM partnerships and custom development – our team responds
-        within one business day.
-      </p>
-    </div>
+  <section class="contact-hero">
+    <img
+      class="contact-hero__image"
+      :src="asset('u4324.png')"
+      alt="Let's talk about your next EV project. Dealer inquiries, fleet orders, OEM partnerships and custom development – our team responds within one business day."
+    />
   </section>
 </template>

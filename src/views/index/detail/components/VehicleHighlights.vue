@@ -1,58 +1,69 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
+
 import { asset } from '@/services/qsd/qsdData'
-import { useQsdStore } from '@/stores/modules/qsd'
-import type { VehicleModel } from '@/services/qsd/qsdData'
+import type { DetailFact, VehicleDetailContent } from '@/services/qsd/vehicleDetailData'
 
 defineOptions({
   name: 'VehicleHighlights'
 })
 
 defineProps<{
-  vehicle: VehicleModel
+  content: VehicleDetailContent
 }>()
 
-const qsdStore = useQsdStore()
+interface FactGlyph {
+  src: string
+  width: number
+  height: number
+  left: number
+  top: number
+}
 
-const routeFacts = [
-  {
-    text: 'Driver + 3 passenger seating',
-    icons: [
-      { src: 'u493.svg', className: 'route-icon--seats' },
-      { src: 'u492.svg', className: 'route-icon--driver' }
-    ]
-  },
-  { text: '- ≤20° climbing ability', icons: [{ src: 'u489.svg', className: 'route-icon--climb' }] },
-  { text: '220V, 60Hz charging', icons: [{ src: 'u490.svg', className: 'route-icon--charge' }] }
-]
+const factGlyphs: Record<DetailFact['icon'], FactGlyph[]> = {
+  seat: [
+    { src: 'detail-route-seat-a.svg', width: 41, height: 41, left: 26, top: 28 },
+    { src: 'detail-route-seat-b.svg', width: 64, height: 37, left: 14, top: 22 }
+  ],
+  climb: [{ src: 'detail-route-climb.svg', width: 48, height: 51, left: 20, top: 18 }],
+  battery: [{ src: 'detail-route-battery.svg', width: 35, height: 49, left: 29, top: 21 }]
+}
+
+const glyphStyle = (glyph: FactGlyph) => ({
+  width: `${glyph.width}px`,
+  height: `${glyph.height}px`,
+  left: `${glyph.left}px`,
+  top: `${glyph.top}px`
+})
 </script>
 
 <template>
-  <section class="detail-route-section">
-    <div class="page-shell detail-route-grid">
-      <div class="detail-route-copy">
-        <h2>Built for everyday<br />passenger routes</h2>
-        <p>
-          The {{ vehicle.name }} is built to keep your passengers moving — safely, comfortably and
-          affordably. Ideal for city routes, shuttle services and community transport.
-        </p>
-        <button class="detail-route-link" type="button" @click="qsdStore.openInquiry">
-          Talk to fleet sales →
-        </button>
+  <section class="vd-route">
+    <div class="page-shell vd-route__inner">
+      <div class="vd-route__copy">
+        <h2>{{ content.route.title }}</h2>
+        <p>{{ content.route.copy }}</p>
+        <RouterLink class="vd-route__link" to="/#vehicles">
+          Explore all vehicles <span aria-hidden="true">→</span>
+        </RouterLink>
       </div>
-      <div class="detail-route-facts">
-        <article v-for="fact in routeFacts" :key="fact.text">
-          <span>
+      <div class="vd-route__divider" />
+      <ul class="vd-route__facts">
+        <li v-for="fact in content.route.facts" :key="fact.text" class="vd-route__fact">
+          <span class="vd-route__icon">
+            <img class="vd-route__circle" :src="asset('detail-route-circle.svg')" alt="" />
             <img
-              v-for="icon in fact.icons"
-              :key="icon.src"
-              :class="icon.className"
-              :src="asset(icon.src)"
+              v-for="glyph in factGlyphs[fact.icon]"
+              :key="glyph.src"
+              class="vd-route__glyph"
+              :src="asset(glyph.src)"
+              :style="glyphStyle(glyph)"
               alt=""
             />
           </span>
-          <p>{{ fact.text }}</p>
-        </article>
-      </div>
+          <span>{{ fact.text }}</span>
+        </li>
+      </ul>
     </div>
   </section>
 </template>

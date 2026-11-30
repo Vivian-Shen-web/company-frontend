@@ -20,7 +20,7 @@ const formState = reactive({
   email: '',
   phone: '',
   company: '',
-  vehicle: '',
+  vehicle: undefined as string | undefined,
   message: ''
 })
 
@@ -74,7 +74,7 @@ const submitContact = async () => {
       email: formState.email,
       state: '',
       city: '',
-      vehicle: formState.vehicle,
+      vehicle: formState.vehicle ?? '',
       message: formState.message,
       company: formState.company,
       interest_type: 'contact'
@@ -95,17 +95,17 @@ const submitContact = async () => {
     <h2>Send us a message</h2>
     <div class="two-col">
       <a-form-item name="firstName" label="First name *">
-        <a-input v-model:value="formState.firstName" size="large" placeholder="John" />
+        <a-input v-model:value="formState.firstName" size="large" placeholder="Please enter" />
       </a-form-item>
       <a-form-item name="lastName" label="Last name *">
-        <a-input v-model:value="formState.lastName" size="large" placeholder="Smith" />
+        <a-input v-model:value="formState.lastName" size="large" placeholder="Please enter" />
       </a-form-item>
     </div>
     <a-form-item name="email" label="Email *">
-      <a-input v-model:value="formState.email" size="large" placeholder="you@company.com" />
+      <a-input v-model:value="formState.email" size="large" placeholder="Please enter" />
     </a-form-item>
     <a-form-item name="phone" label="Phone / WhatsApp *">
-      <a-input v-model:value="formState.phone" size="large" placeholder="+86 138 0000 0000" />
+      <a-input v-model:value="formState.phone" size="large" placeholder="Please enter" />
     </a-form-item>
     <a-form-item name="company" label="Company / Brand">
       <a-input v-model:value="formState.company" size="large" placeholder="Your company name" />
@@ -116,15 +116,15 @@ const submitContact = async () => {
         <a-select-option value="QSD-SUN Loader">QSD-SUN Loader</a-select-option>
       </a-select>
     </a-form-item>
-    <a-form-item name="message" label="Message">
+    <a-form-item name="message" label="Message" class="form-item--message">
       <a-textarea
         v-model:value="formState.message"
         :rows="5"
-        placeholder="Tell us about your requirement..."
+        placeholder="Tell us about your requirements…"
       />
     </a-form-item>
-    <a-checkbox v-model:checked="agreed">
-      I agree to be contacted by QSD about this enquiry.
+    <a-checkbox v-model:checked="agreed" class="form-agreement">
+      I agree that QSD may contact me regarding this enquiry.
     </a-checkbox>
     <button
       class="primary-pill form-submit"
@@ -134,5 +134,6 @@ const submitContact = async () => {
     >
       {{ submitting ? 'Sending...' : 'Send Message →' }}
     </button>
+    <p class="form-privacy">We respect your privacy – no spam, ever.</p>
   </a-form>
 </template>

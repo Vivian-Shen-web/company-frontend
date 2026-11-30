@@ -41,11 +41,23 @@ const qsdSvgAssets = import.meta.glob('../../assets/icons/*.svg', {
   import: 'default'
 }) as Record<string, string>
 
+const qsdImgSvgAssets = import.meta.glob('../../assets/img/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+}) as Record<string, string>
+
 export const asset = (name: string) => {
   if (name.endsWith('.png')) return qsdPngAssets[`../../assets/img/${name}`] || ''
   if (name.endsWith('.webp')) return qsdWebpAssets[`../../assets/img/${name}`] || ''
   if (name.endsWith('.jpg')) return qsdJpgAssets[`../../assets/img/${name}`] || ''
-  if (name.endsWith('.svg')) return qsdSvgAssets[`../../assets/icons/${name}`] || ''
+  if (name.endsWith('.svg')) {
+    return (
+      qsdImgSvgAssets[`../../assets/img/${name}`] ||
+      qsdSvgAssets[`../../assets/icons/${name}`] ||
+      ''
+    )
+  }
   return ''
 }
 
@@ -115,8 +127,10 @@ export const vehicles: VehicleModel[] = [
 ]
 
 export const footerVehicleGroups = [
-  ['3W Passebger', 'QSD-SUN 1+3'],
-  ['3W Cargo', 'QSD-SUN Loader']
+  ['3W Passenger', 'SUN 1+3', 'Raindrop UP1.2', 'Storm Mini 1.1'],
+  ['3W Cargo', 'SUN Loader', 'Storm Loader', '1.829 Loader'],
+  ['4W Cargo', 'QSD-Tiger', 'QSD-Lion', 'QSD-Stone'],
+  ['2W Electric', 'QSD-Red Rice', 'QSD-Edge', 'QSD-U2']
 ]
 
 export const siteContact = {
