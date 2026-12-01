@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { asset } from '@/services/qsd/qsdData'
+import type { BlogPost } from '@/services/qsd/blogData'
 
 defineOptions({
   name: 'BlogDetailHero'
 })
+
+defineProps<{
+  post: BlogPost
+}>()
 </script>
 
 <template>
   <section class="blog-detail-hero">
-    <img
-      :src="asset('blog-detail-hero.png')"
-      alt="Electric Tricycle Battery Fire Risk & Thermal Runaway Prevention"
-    />
+    <img :src="post.banner" :alt="post.title" />
   </section>
 </template>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="82px" height="41px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask fill="white" id="clip615">
+      <path d="M 19.5 36.5  C 19.5 36.5  13.5 30.5  13.5 30.5  C 13.5 30.5  13.5 6.5  13.5 6.5  C 13.5 6.5  19.5 0.5  19.5 0.5  C 19.5 0.5  58.5 0.5  58.5 0.5  C 58.5 0.5  64.5 6.5  64.5 6.5  C 64.5 6.5  64.5 30.5  64.5 30.5  C 64.5 30.5  58.5 36.5  58.5 36.5  C 58.5 36.5  19.5 36.5  19.5 36.5  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -514.5 -3583.5 )">
+    <path d="M 19.5 36.5  C 19.5 36.5  13.5 30.5  13.5 30.5  C 13.5 30.5  13.5 6.5  13.5 6.5  C 13.5 6.5  19.5 0.5  19.5 0.5  C 19.5 0.5  58.5 0.5  58.5 0.5  C 58.5 0.5  64.5 6.5  64.5 6.5  C 64.5 6.5  64.5 30.5  64.5 30.5  C 64.5 30.5  58.5 36.5  58.5 36.5  C 58.5 36.5  19.5 36.5  19.5 36.5  Z " fill-rule="nonzero" fill="#ffffff" stroke="none" fill-opacity="0" transform="matrix(1 0 0 1 516 3585 )" />
+    <path d="M 19.5 36.5  C 19.5 36.5  13.5 30.5  13.5 30.5  C 13.5 30.5  13.5 6.5  13.5 6.5  C 13.5 6.5  19.5 0.5  19.5 0.5  C 19.5 0.5  58.5 0.5  58.5 0.5  C 58.5 0.5  64.5 6.5  64.5 6.5  C 64.5 6.5  64.5 30.5  64.5 30.5  C 64.5 30.5  58.5 36.5  58.5 36.5  C 58.5 36.5  19.5 36.5  19.5 36.5  Z " stroke-width="6" stroke="#ffffff" fill="none" transform="matrix(1 0 0 1 516 3585 )" mask="url(#clip615)" />
+    <path d="M 7 11  L 2 7  M 7 17  L 0 17  M 7 23  L 2 27  M 71 11  L 76 7  M 71 17  L 78 17  M 71 23  L 76 27  " stroke-width="3" stroke="#ffffff" fill="none" transform="matrix(1 0 0 1 516 3585 )" />
+  </g>
+</svg>

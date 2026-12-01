@@ -23,52 +23,42 @@ const goDetail = (id: string) => {
   router.push(`/detail/${id}`)
 }
 
-const vehicleMenuCategories = [
-  '3W Passenger',
-  '3W Cargo',
-  '4W Passenger',
-  '4W Cargo',
-  '2W Electric'
-]
+const vehicleMenuCategories = ['3W Passenger', '3W Cargo', '4W Cargo', '2W Electric']
 
 interface VehicleMenuItem {
   label: string
   image: string
-  size: 'sun' | 'tesla' | 'joy' | 'master'
-  id: string | null
+  id: string
 }
 
 const activeVehicleMenu = ref('3W Passenger')
 
 const vehicleMenuGroups: Record<string, VehicleMenuItem[]> = {
   '3W Passenger': [
-    { label: 'SUN 1+3', image: 'menu-sun.png', size: 'sun', id: 'sun-13' },
-    { label: 'TESLATESLA', image: 'menu-tesla.png', size: 'tesla', id: null },
-    { label: 'JOY SPORT 1+8', image: 'menu-joy.png', size: 'joy', id: null },
-    { label: 'MASTER', image: 'menu-master.png', size: 'master', id: null },
-    { label: 'SUN 1+3', image: 'menu-sun.png', size: 'sun', id: 'sun-13' },
-    { label: 'TESLATESLA', image: 'menu-tesla.png', size: 'tesla', id: null },
-    { label: 'JOY SPORT 1+8', image: 'menu-joy.png', size: 'joy', id: null },
-    { label: 'MASTER', image: 'menu-master.png', size: 'master', id: null }
+    { label: 'SUN 1+3', image: 'u77.png', id: 'sun-13' },
+    { label: 'Raindrop UP1.2', image: 'detail-raindrop-up12-car-1.png', id: 'raindrop-up12' },
+    { label: 'Storm Mini 1.1', image: 'detail-storm-mini-car-1.png', id: 'storm-mini' }
   ],
-  '3W Cargo': [{ label: 'QSD-SUN Loader', image: 'sun-cargo.png', size: 'sun', id: 'sun-cargo' }],
-  '4W Passenger': [
-    { label: 'SUN 1+3', image: 'menu-sun.png', size: 'sun', id: null },
-    { label: 'TESLATESLA', image: 'menu-tesla.png', size: 'tesla', id: null },
-    { label: 'JOY SPORT 1+8', image: 'menu-joy.png', size: 'joy', id: null },
-    { label: 'MASTER', image: 'menu-master.png', size: 'master', id: null }
+  '3W Cargo': [
+    { label: 'SUN Loader', image: 'sun-cargo.png', id: 'sun-cargo' },
+    { label: 'Storm Loader', image: 'detail-storm-cargo-car-1.png', id: 'storm-cargo' },
+    { label: '1.829 Loader', image: 'detail-cargo-1829-car-1.png', id: 'cargo-1829' }
   ],
   '4W Cargo': [
-    { label: 'QSD-SUN Loader', image: 'sun-cargo.png', size: 'sun', id: null },
-    { label: 'MASTER', image: 'menu-master.png', size: 'master', id: null }
+    { label: 'QSD-Tiger', image: 'detail-qsd-tiger-car-1.png', id: 'qsd-tiger' },
+    { label: 'QSD-Lion', image: 'detail-qsd-lion-car-1.png', id: 'qsd-lion' },
+    { label: 'QSD-Stone', image: 'detail-qsd-stone-car-1.png', id: 'qsd-stone' }
   ],
-  '2W Electric': [{ label: 'QSD 2W', image: 'qsd-2w.png', size: 'joy', id: null }]
+  '2W Electric': [
+    { label: 'QSD-Red Rice', image: 'detail-qsd-red-rice-car-1.png', id: 'qsd-red-rice' },
+    { label: 'QSD-Edge', image: 'detail-qsd-edge-car-1.png', id: 'qsd-edge' },
+    { label: 'QSD-U2', image: 'detail-qsd-u2-car-1.png', id: 'qsd-u2' }
+  ]
 }
 
 const vehicleMenuItems = computed(() => vehicleMenuGroups[activeVehicleMenu.value] ?? [])
 
-const goMenuVehicle = (id: string | null) => {
-  if (!id) return
+const goMenuVehicle = (id: string) => {
   goDetail(id)
 }
 
@@ -203,7 +193,6 @@ const toggleBrochureCategory = (name: string) => {
                   :key="`${item.label}-${index}`"
                   type="button"
                   class="vehicle-menu__item"
-                  :class="`vehicle-menu__item--${item.size}`"
                   @click.stop="goMenuVehicle(item.id)"
                 >
                   <img :src="asset(item.image)" :alt="item.label" />

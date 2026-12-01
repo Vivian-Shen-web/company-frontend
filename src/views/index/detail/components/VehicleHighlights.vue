@@ -47,8 +47,8 @@ const glyphStyle = (glyph: FactGlyph) => ({
           Explore all vehicles <span aria-hidden="true">→</span>
         </RouterLink>
       </div>
-      <div class="vd-route__divider" />
-      <ul class="vd-route__facts">
+      <div v-if="content.route.facts.length" class="vd-route__divider" />
+      <ul v-if="content.route.facts.length" class="vd-route__facts">
         <li v-for="fact in content.route.facts" :key="fact.text" class="vd-route__fact">
           <span class="vd-route__icon">
             <img class="vd-route__circle" :src="asset('detail-route-circle.svg')" alt="" />

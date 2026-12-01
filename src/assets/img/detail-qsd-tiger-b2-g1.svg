@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Front LED Headlight icon">
+  <circle cx="48" cy="48" r="46" fill="#126478"/>
+  <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M39 27 L71 23 Q78 23 77 31 L71 69 Q70 75 63 75 L37 73 Q31 72 29 65 L24 44 Q23 39 29 35 Z" stroke-width="4"/>
+    <path d="M39 33 L67 29 Q71 29 70 34 L65 66 Q65 69 61 69 L39 67 Q36 67 35 63 L30 44 Q30 41 33 39 Z" stroke-width="2"/>
+    <path d="M42 47 L54 47 Q57 47 60 43 L66 37 L59 60 L54 54 Q52 52 49 52 L42 52 Z" fill="#fff" stroke-width="1"/>
+    <rect x="40" y="38" width="12" height="5" rx="2" stroke-width="2"/>
+    <rect x="40" y="57" width="12" height="5" rx="2" stroke-width="2"/>
+    <path d="M13 40 L20 44 M10 51 H20 M13 62 L20 58" stroke-width="4"/>
+  </g>
+</svg>
