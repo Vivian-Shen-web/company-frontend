@@ -199,7 +199,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 24px;
+  padding-top: 10px;
   border: 0;
   background: transparent;
   color: #333;
@@ -211,8 +211,8 @@
 }
 
 .vehicle-menu__item img {
-  width: 112px;
-  height: 86px;
+  width: 140px;
+  height: 100px;
   object-fit: contain;
 }
 

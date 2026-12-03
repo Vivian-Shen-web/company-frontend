@@ -35,24 +35,24 @@ const activeVehicleMenu = ref('3W Passenger')
 
 const vehicleMenuGroups: Record<string, VehicleMenuItem[]> = {
   '3W Passenger': [
-    { label: 'SUN 1+3', image: 'u77.png', id: 'sun-13' },
-    { label: 'Raindrop UP1.2', image: 'detail-raindrop-up12-car-1.png', id: 'raindrop-up12' },
-    { label: 'Storm Mini 1.1', image: 'detail-storm-mini-car-1.png', id: 'storm-mini' }
+    { label: 'SUN 1+3', image: 'menu-sun-13.png', id: 'sun-13' },
+    { label: 'Raindrop UP1.2', image: 'menu-raindrop-up12.png', id: 'raindrop-up12' },
+    { label: 'Storm Mini 1.1', image: 'menu-storm-mini.png', id: 'storm-mini' }
   ],
   '3W Cargo': [
-    { label: 'SUN Loader', image: 'sun-cargo.png', id: 'sun-cargo' },
-    { label: 'Storm Loader', image: 'detail-storm-cargo-car-1.png', id: 'storm-cargo' },
-    { label: '1.829 Loader', image: 'detail-cargo-1829-car-1.png', id: 'cargo-1829' }
+    { label: 'SUN Loader', image: 'menu-sun-cargo.png', id: 'sun-cargo' },
+    { label: 'Storm Loader', image: 'menu-storm-cargo.png', id: 'storm-cargo' },
+    { label: '1.829 Loader', image: 'menu-cargo-1829.png', id: 'cargo-1829' }
   ],
   '4W Cargo': [
-    { label: 'QSD-Tiger', image: 'detail-qsd-tiger-car-1.png', id: 'qsd-tiger' },
-    { label: 'QSD-Lion', image: 'detail-qsd-lion-car-1.png', id: 'qsd-lion' },
-    { label: 'QSD-Stone', image: 'detail-qsd-stone-car-1.png', id: 'qsd-stone' }
+    { label: 'QSD-Tiger', image: 'menu-qsd-tiger.png', id: 'qsd-tiger' },
+    { label: 'QSD-Lion', image: 'menu-qsd-lion.png', id: 'qsd-lion' },
+    { label: 'QSD-Stone', image: 'menu-qsd-stone.png', id: 'qsd-stone' }
   ],
   '2W Electric': [
-    { label: 'QSD-Red Rice', image: 'detail-qsd-red-rice-car-1.png', id: 'qsd-red-rice' },
-    { label: 'QSD-Edge', image: 'detail-qsd-edge-car-1.png', id: 'qsd-edge' },
-    { label: 'QSD-U2', image: 'detail-qsd-u2-car-1.png', id: 'qsd-u2' }
+    { label: 'QSD-Red Rice', image: 'menu-qsd-red-rice.png', id: 'qsd-red-rice' },
+    { label: 'QSD-Edge', image: 'menu-qsd-edge.png', id: 'qsd-edge' },
+    { label: 'QSD-U2', image: 'menu-qsd-u2.png', id: 'qsd-u2' }
   ]
 }
 
