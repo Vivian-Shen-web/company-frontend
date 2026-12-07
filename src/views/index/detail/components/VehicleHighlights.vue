@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
-
 import { asset } from '@/services/qsd/qsdData'
 import type { DetailFact, VehicleDetailContent } from '@/services/qsd/vehicleDetailData'
+import { useQsdStore } from '@/stores/modules/qsd'
 
 defineOptions({
   name: 'VehicleHighlights'
@@ -11,6 +10,8 @@ defineOptions({
 defineProps<{
   content: VehicleDetailContent
 }>()
+
+const qsdStore = useQsdStore()
 
 interface FactGlyph {
   src: string
@@ -46,9 +47,9 @@ const glyphStyle = (glyph: FactGlyph) => ({
       <div class="vd-route__copy">
         <h2>{{ content.route.title }}</h2>
         <p>{{ content.route.copy }}</p>
-        <RouterLink class="vd-route__link" to="/contact">
+        <button class="vd-route__link" type="button" @click="qsdStore.openDealer">
           Talk to fleet sales <span aria-hidden="true">→</span>
-        </RouterLink>
+        </button>
       </div>
       <div v-if="content.route.facts.length" class="vd-route__divider" />
       <ul v-if="content.route.facts.length" class="vd-route__facts">

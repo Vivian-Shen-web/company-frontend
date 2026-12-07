@@ -161,11 +161,11 @@
 
 .vd-hl__arrow--prev {
   left: 0;
+  transform: scaleX(-1);
 }
 
 .vd-hl__arrow--next {
   right: 40px;
-  transform: scaleX(-1);
 }
 
 .vd-hl__panel {
@@ -596,11 +596,11 @@
 
 .vd-stories__arrow--prev {
   left: -75px;
+  transform: scaleX(-1);
 }
 
 .vd-stories__arrow--next {
   right: -75px;
-  transform: scaleX(-1);
 }
 
 .vd-story {
