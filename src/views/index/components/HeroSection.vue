@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autoplay, EffectFade, Navigation } from 'swiper/modules'
+import { EffectFade, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 
 import { asset } from '@/services/qsd/qsdData'
@@ -19,7 +19,7 @@ const heroSlides = [
   asset('home-hero-4.jpg')
 ]
 
-const swiperModules = [Autoplay, EffectFade, Navigation]
+const swiperModules = [EffectFade, Navigation]
 </script>
 
 <template>
@@ -30,7 +30,6 @@ const swiperModules = [Autoplay, EffectFade, Navigation]
       effect="fade"
       :loop="true"
       :speed="600"
-      :autoplay="{ delay: 4500, disableOnInteraction: false }"
       :navigation="true"
     >
       <SwiperSlide v-for="(slide, index) in heroSlides" :key="index">

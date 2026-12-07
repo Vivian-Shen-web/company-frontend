@@ -39,12 +39,15 @@ const glyphStyle = (glyph: FactGlyph) => ({
 
 <template>
   <section class="vd-route">
-    <div class="page-shell vd-route__inner">
+    <div
+      class="page-shell vd-route__inner"
+      :class="{ 'vd-route__inner--centered': !content.route.facts.length }"
+    >
       <div class="vd-route__copy">
         <h2>{{ content.route.title }}</h2>
         <p>{{ content.route.copy }}</p>
-        <RouterLink class="vd-route__link" to="/#vehicles">
-          Explore all vehicles <span aria-hidden="true">→</span>
+        <RouterLink class="vd-route__link" to="/contact">
+          Talk to fleet sales <span aria-hidden="true">→</span>
         </RouterLink>
       </div>
       <div v-if="content.route.facts.length" class="vd-route__divider" />

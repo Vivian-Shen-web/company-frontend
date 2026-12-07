@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import {
-  ArrowRightOutlined,
-  DownloadOutlined,
-  DownOutlined,
-  PhoneOutlined
-} from '@ant-design/icons-vue'
+import { ArrowRightOutlined, DownloadOutlined, DownOutlined } from '@ant-design/icons-vue'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -148,7 +143,7 @@ const toggleBrochureCategory = (name: string) => {
             </div>
           </template>
         </a-dropdown>
-        <PhoneOutlined class="phone-icon" />
+        <img class="phone-icon" :src="asset('top-phone.svg')" alt="" />
         <a class="phone-number" :href="siteContact.whatsapp" target="_blank" rel="noreferrer">{{
           siteContact.phone
         }}</a>

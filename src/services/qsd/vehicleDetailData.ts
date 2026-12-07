@@ -248,7 +248,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
     heroImage: asset('sun-cargo.png'),
     heroDescription:
       'A rugged electric cargo tricycle built for heavy-duty urban & rural haulage. It delivers powerful traction, solid durability and excellent load capacity.',
-    carImages: [asset('u104.png')],
+    carImages: [1, 2, 3, 4].map((n) => asset(`detail-sun-cargo-car-${n}.png`)),
     highlights: [
       { label: 'Motor', value: '60V 4kW', icon: 'motor' },
       { label: 'Range', value: '100 km', icon: 'range' },
@@ -428,11 +428,12 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Front wheel size', value: '400-12*1 Iron Rim' },
       { label: 'Motor', value: '60V 2Kw' },
       { label: 'Tire', value: '4.00-12 × 4' },
-      { label: 'Shock absorption', value: '' },
+      { label: 'Shock absorption', value: 'U Type Independent suspension shocker' },
       { label: 'Top speed (km/h)', value: '45-50 km/h' },
       { label: 'Endurance mileage', value: '≤100km' },
       { label: 'Rear Wheel Size', value: '400-12*3 Iron Rim' },
       { label: 'Battery', value: '72V100Ah LiFe2PO4 lithium battery' },
+      { label: 'Climbing ability', value: '≤15°' },
       { label: 'Charging Voltage', value: '220V, 60Hz' }
     ],
     benefits: [
@@ -593,18 +594,19 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       ]
     },
     specs: [
-      { label: 'Dimensions (L-W-H)', value: '2500*1100*1750mm' },
+      { label: 'Dimensions (L-W-H)', value: '2500 * 1100* 1750mm' },
       { label: 'Motor type', value: 'Permanent Magnet Synchronous Motor' },
       { label: 'Brake type', value: 'F/R - Oil drum brake' },
       { label: 'Seating Capacity', value: 'Driver + 3 Passengers' },
       { label: 'Front wheel size', value: '400-12*1 Alloy Rim' },
       { label: 'Motor', value: '60V 1200w' },
       { label: 'Tire', value: '400-12*4' },
-      { label: 'Shock absorption', value: '' },
+      { label: 'Shock absorption', value: 'U Type Independent suspension shocker' },
       { label: 'Top speed (km/h)', value: '40 km/h' },
       { label: 'Endurance mileage', value: '≤100km' },
       { label: 'Rear Wheel Size', value: '400-12*3 Alloy Rim' },
       { label: 'Battery', value: '48/60V 120Ah lead acid battery' },
+      { label: 'Climbing ability', value: '≤15°' },
       { label: 'Charging Voltage', value: '220V, 60Hz' }
     ],
     benefits: [
@@ -766,6 +768,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Endurance mileage', value: '100+km' },
       { label: 'Rear Wheel Size', value: '450-12*2 Steel rim' },
       { label: 'Battery', value: '72V 100AH' },
+      { label: 'Climbing ability', value: '≤20°' },
       { label: 'Charging time', value: '6-8hours' }
     ],
     benefits: [
@@ -913,16 +916,18 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       facts: []
     },
     specs: [
+      { label: 'Motor', value: '60V72V2500W motor PMSM' },
+      { label: 'Differential', value: '5 hole' },
+      { label: 'Rear cargo outer dimensions (L*W)', value: '1829mm*1372mm' },
       { label: 'Tire (F/R)', value: '450-12*4' },
       { label: 'Front suspension', value: 'Φ43 shock absorber' },
-      { label: 'Speedometer', value: 'LCD meter' },
-      { label: 'Max load capacity', value: '≤1500kg' },
-      { label: 'Differential', value: '5 hole' },
-      { label: 'Max speed (km/h)', value: '≤40km/h' },
-      { label: 'Rear cargo outer dimensions (L*W)', value: '1829mm*1372mm' },
       { label: 'Brake (F/R)', value: '180 Drum brake' },
+      { label: 'Speedometer', value: 'LCD meter' },
       { label: 'Roof', value: 'Iron' },
-      { label: 'Headlamp', value: 'LED' }
+      { label: 'Headlamp', value: 'LED' },
+      { label: 'Max load capacity', value: '≤1500kg' },
+      { label: 'Max speed (km/h)', value: '≤40km/h' },
+      { label: 'Range', value: '≤80km' }
     ],
     benefits: [
       {
@@ -1081,6 +1086,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Driving Range', value: '50 km' },
       { label: 'Rear Wheel Size', value: '450-12 Rim (Rear ×2)' },
       { label: 'Battery', value: '72V 100Ah' },
+      { label: 'Climbing ability', value: '≤25°' },
       { label: 'Charging Voltage', value: '220V,60Hz' }
     ],
     benefits: [
@@ -1237,6 +1243,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Driving Range', value: '≥160km' },
       { label: 'Rear Wheel Size', value: '12" Alloy rim' },
       { label: 'Battery', value: '72V 150Ah' },
+      { label: 'Climbing ability', value: '≤15°' },
       { label: 'Charging Voltage', value: '220V,60Hz' }
     ],
     benefits: [
@@ -1420,6 +1427,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Driving Range', value: '≥60km' },
       { label: 'Rear Wheel Size', value: '400-12*2 Rim' },
       { label: 'Battery', value: '72V 100Ah' },
+      { label: 'Climbing ability', value: '≤15°' },
       { label: 'Charging Voltage', value: '220V,60Hz' },
       { label: 'Charging time', value: '6-8hours' },
       { label: 'Transmission mode', value: 'GEAR' }
@@ -1589,6 +1597,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Tire', value: 'Front / Rear 90/90-12 Tubeless Tire' },
       { label: 'Brake', value: 'Front & Rear Disc Brake' },
       { label: 'Shock Absorber', value: 'YINLIAN Thickened Seat Shock Absorber' },
+      { label: 'Seat', value: 'Integrated Comfort Seat' },
       { label: 'Footrest', value: 'Front / Rear Footrest' },
       { label: 'Battery', value: '72V20AH' },
       { label: 'Riding Speed', value: '40-45 km/h' },
@@ -1733,6 +1742,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Tire', value: 'Front / Rear 90/90-12 Tubeless Tire' },
       { label: 'Brake', value: 'Front & Rear Disc Brake' },
       { label: 'Shock Absorber', value: 'Thickened Seat Shock Absorber' },
+      { label: 'Seat', value: 'Integrated Comfort Seat' },
       { label: 'Footrest', value: 'Front / Rear Footrest' },
       { label: 'Battery', value: '72V20AH' },
       { label: 'Riding Speed', value: '40-45 km/h' },
@@ -1878,7 +1888,8 @@ export const detailContent: Record<string, VehicleDetailContent> = {
       { label: 'Battery & Charger', value: '60/72V, 60/72V/3A' },
       { label: 'Saddle', value: 'Foam-padded saddle' },
       { label: 'Braking System', value: 'Front & rear disc brakes' },
-      { label: 'Speed', value: '45 km/h' }
+      { label: 'Speed', value: '45 km/h' },
+      { label: 'Available Colors', value: 'Blue, Red, Purple, White, Black' }
     ],
     benefits: [
       {

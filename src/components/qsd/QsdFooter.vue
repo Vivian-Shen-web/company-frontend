@@ -4,6 +4,21 @@ import { asset, footerVehicleGroups, siteContact } from '@/services/qsd/qsdData'
 defineOptions({
   name: 'QsdFooter'
 })
+
+const vehicleIds: Record<string, string> = {
+  'SUN 1+3': 'sun-13',
+  'Raindrop UP1.2': 'raindrop-up12',
+  'Storm Mini 1.1': 'storm-mini',
+  'SUN Loader': 'sun-cargo',
+  'Storm Loader': 'storm-cargo',
+  '1.829 Loader': 'cargo-1829',
+  'QSD-Tiger': 'qsd-tiger',
+  'QSD-Lion': 'qsd-lion',
+  'QSD-Stone': 'qsd-stone',
+  'QSD-Red Rice': 'qsd-red-rice',
+  'QSD-Edge': 'qsd-edge',
+  'QSD-U2': 'qsd-u2'
+}
 </script>
 
 <template>
@@ -19,7 +34,13 @@ defineOptions({
           <div class="home-footer__columns">
             <div v-for="group in footerVehicleGroups" :key="group[0]" class="home-footer__column">
               <strong>{{ group[0] }}</strong>
-              <span v-for="item in group.slice(1)" :key="item">{{ item }}</span>
+              <RouterLink
+                v-for="item in group.slice(1)"
+                :key="item"
+                :to="`/detail/${vehicleIds[item]}`"
+              >
+                {{ item }}
+              </RouterLink>
             </div>
           </div>
         </div>

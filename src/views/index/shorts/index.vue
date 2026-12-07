@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import QsdLayout from '@/components/qsd/QsdLayout.vue'
 import { asset } from '@/services/qsd/qsdData'
+import { useQsdStore } from '@/stores/modules/qsd'
 import ShortsCta from './components/ShortsCta.vue'
 
 defineOptions({
   name: 'QsdShortsPage'
 })
+
+const qsdStore = useQsdStore()
 
 const shorts = [
   {
@@ -99,15 +102,14 @@ const shorts = [
 
     <section class="shorts-section page-shell">
       <div class="shorts-grid">
-        <a
+        <button
           v-for="item in shorts"
           :key="item.href"
           class="short-card"
-          :href="item.href"
-          target="_blank"
-          rel="noopener noreferrer"
+          type="button"
           :aria-label="item.title"
           :title="item.title"
+          @click="qsdStore.openVideo(item.href)"
         >
           <img
             class="short-card__poster"
@@ -118,7 +120,7 @@ const shorts = [
           <span class="short-card__play" aria-hidden="true">
             <i class="short-card__triangle" />
           </span>
-        </a>
+        </button>
       </div>
     </section>
 

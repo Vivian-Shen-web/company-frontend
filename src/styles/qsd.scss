@@ -68,8 +68,10 @@
 }
 
 .phone-icon {
-  color: #333;
-  font-size: 12px;
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
 .phone-number {
@@ -2748,13 +2750,18 @@
   white-space: nowrap;
 }
 
-.home-footer__column span {
+.home-footer__column a {
   display: block;
   margin: 0 0 43px;
   color: rgba(255, 255, 255, 0.72);
   font-size: 16px;
   line-height: 18px;
   white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.home-footer__column a:hover {
+  color: #04bdd2;
 }
 
 .home-footer__meta {
@@ -3125,10 +3132,195 @@
   background: #25d366;
 }
 
+.float-actions__btn--top {
+  background: #fff;
+  color: #f28c28;
+}
+
+.float-actions__btn--top svg {
+  width: 24px;
+  height: 24px;
+}
+
 .float-actions__icon {
   display: block;
   width: 30px;
   height: 30px;
+}
+
+/* Bottom-right enquiry chat panel */
+.inquiry-chat {
+  position: fixed;
+  right: 26px;
+  bottom: 300px;
+  z-index: 40;
+  display: flex;
+  width: 330px;
+  max-height: calc(100vh - 340px);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.inquiry-chat__head {
+  display: flex;
+  height: 50px;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: #f28c28;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.inquiry-chat__head-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.inquiry-chat__close {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.inquiry-chat__body {
+  overflow-y: auto;
+  padding: 18px 16px 20px;
+}
+
+.inquiry-chat__intro {
+  margin: 0 0 14px;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.inquiry-chat__body input,
+.inquiry-chat__body select,
+.inquiry-chat__body textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.inquiry-chat__body input:focus,
+.inquiry-chat__body select:focus,
+.inquiry-chat__body textarea:focus {
+  border-color: #f28c28;
+}
+
+.inquiry-chat__body textarea {
+  resize: none;
+}
+
+.inquiry-chat__submit {
+  display: block;
+  width: 142px;
+  height: 40px;
+  margin: 8px auto 0;
+  border-radius: 4px;
+  background: #f28c28;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inquiry-chat__submit:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.chat-pop-enter-active,
+.chat-pop-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chat-pop-enter-from,
+.chat-pop-leave-to {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Video lightbox */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.video-modal__player {
+  position: relative;
+  width: min(1080px, 88vw);
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #000;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.video-modal__player--portrait {
+  width: 420px;
+  max-width: 90vw;
+  height: min(78vh, 760px);
+  aspect-ratio: auto;
+}
+
+.video-modal__player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+.video-modal__close {
+  position: absolute;
+  right: 0;
+  top: -46px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #fff;
+  font-size: 32px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.video-fade-enter-active,
+.video-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.video-fade-enter-from,
+.video-fade-leave-to {
+  opacity: 0;
 }
 
 /* Pill buttons */
@@ -3605,14 +3797,45 @@
   flex: none;
 }
 
-.about-intro__image {
+.about-intro__media {
+  position: relative;
+  display: block;
   justify-self: start;
   width: 100%;
   max-width: 916px;
-  height: 600px;
   margin-top: 40px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.about-intro__image {
+  display: block;
+  width: 100%;
+  height: 600px;
   border-radius: 20px;
   object-fit: cover;
+}
+
+.about-intro__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  width: 84px;
+  height: 84px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #135b6b;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.about-intro__media:hover .about-intro__play {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .about-icon {
@@ -4066,6 +4289,9 @@
 }
 
 .blog-side {
+  position: sticky;
+  top: 24px;
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -4576,10 +4802,14 @@
 
 .short-card {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
   overflow: hidden;
   border-radius: 20px;
   aspect-ratio: 400 / 460;
   background: #03182d;
+  cursor: pointer;
 }
 
 .short-card__poster {
@@ -4789,8 +5019,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 31px;
-  padding-left: 78px;
+  gap: 18px;
+  padding: 0 26px 0 34px;
 }
 
 .home-stat__icon {
@@ -4821,7 +5051,8 @@
 }
 
 .home-stat__copy p {
-  width: 292px;
+  width: auto;
+  max-width: 236px;
   margin: 6px 0 0;
   color: #d8dde3;
   font-size: 16px;
@@ -4881,15 +5112,21 @@
   cursor: pointer;
 }
 
-.home-showcase__tab img {
-  width: auto;
-  height: 23px;
-  object-fit: contain;
+.home-showcase__tab-icon {
+  display: block;
+  flex: none;
+  background-color: #333;
+  -webkit-mask: var(--tab-icon) center / contain no-repeat;
+  mask: var(--tab-icon) center / contain no-repeat;
 }
 
 .qsd-site .home-showcase__tab.is-active {
   color: #0e6f80;
   font-weight: 700;
+}
+
+.qsd-site .home-showcase__tab.is-active .home-showcase__tab-icon {
+  background-color: #0e6f80;
 }
 
 .home-showcase__tab.is-active::after {

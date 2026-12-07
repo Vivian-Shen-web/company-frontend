@@ -23,6 +23,8 @@ interface ShowcaseCar {
 interface ShowcaseCategory {
   key: string
   icon: string
+  iconWidth: number
+  iconHeight: number
   cars: ShowcaseCar[]
 }
 
@@ -30,6 +32,8 @@ const showcaseCategories: ShowcaseCategory[] = [
   {
     key: '3W Passenger',
     icon: 'home-tab-3wp.svg',
+    iconWidth: 29,
+    iconHeight: 22,
     cars: [
       {
         name: 'QSD-Sun 1+3',
@@ -46,7 +50,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Drop UP1.2',
         description: 'Driver + 6 passenger tricycle.',
         image: 'home-car-p2.png',
-        detailId: 'sun-13',
+        detailId: 'raindrop-up12',
         specs: [
           { label: 'Top speed', value: '50km/h' },
           { label: 'Range', value: '100km' },
@@ -57,7 +61,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Storm MINI 1.1',
         description: 'Driver + 2 passenger tricycle.',
         image: 'home-car-p3.png',
-        detailId: 'sun-13',
+        detailId: 'storm-mini',
         specs: [
           { label: 'Top speed', value: '50km/h' },
           { label: 'Range', value: '100km' },
@@ -69,6 +73,8 @@ const showcaseCategories: ShowcaseCategory[] = [
   {
     key: '3W Cargo',
     icon: 'home-tab-3wc.svg',
+    iconWidth: 37,
+    iconHeight: 23,
     cars: [
       {
         name: 'QSD-Sun Loader',
@@ -85,7 +91,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Storm Loader',
         description: 'Driver + cargo load tricycle.',
         image: 'home-car-c2.png',
-        detailId: 'sun-cargo',
+        detailId: 'storm-cargo',
         specs: [
           { label: 'Top speed', value: '40km/h' },
           { label: 'Range', value: '100km' },
@@ -96,7 +102,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Loader 1.829',
         description: 'Driver + cargo load tricycle.',
         image: 'home-car-c3.png',
-        detailId: 'sun-cargo',
+        detailId: 'cargo-1829',
         specs: [
           { label: 'Top speed', value: '40km/h' },
           { label: 'Range', value: '100km' },
@@ -108,12 +114,14 @@ const showcaseCategories: ShowcaseCategory[] = [
   {
     key: '4W Cargo',
     icon: 'home-tab-4wc.svg',
+    iconWidth: 37,
+    iconHeight: 23,
     cars: [
       {
         name: 'QSD-Tiger',
         description: 'Driver + cargo four-wheeler.',
         image: 'home-car-f1.png',
-        detailId: 'sun-13',
+        detailId: 'qsd-tiger',
         specs: [
           { label: 'Top speed', value: '45km/h' },
           { label: 'Range', value: '60km' },
@@ -124,7 +132,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Stone',
         description: 'Driver + cargo four-wheeler.',
         image: 'home-car-f2.png',
-        detailId: 'sun-13',
+        detailId: 'qsd-stone',
         specs: [
           { label: 'Top speed', value: '45km/h' },
           { label: 'Range', value: '160km' },
@@ -135,7 +143,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Lion',
         description: 'Driver + cargo four-wheeler.',
         image: 'home-car-f3.png',
-        detailId: 'sun-13',
+        detailId: 'qsd-lion',
         specs: [
           { label: 'Top speed', value: '45km/h' },
           { label: 'Range', value: '100km' },
@@ -145,53 +153,16 @@ const showcaseCategories: ShowcaseCategory[] = [
     ]
   },
   {
-    key: '4W Passenger',
-    icon: 'home-tab-3wp.svg',
-    cars: [
-      {
-        name: 'QSD-Tiger',
-        description: 'Driver + 3 passenger four-wheeler.',
-        image: 'home-car-f1.png',
-        detailId: 'sun-13',
-        specs: [
-          { label: 'Top speed', value: '45km/h' },
-          { label: 'Range', value: '60km' },
-          { label: 'Seats', value: '1+3' }
-        ]
-      },
-      {
-        name: 'QSD-Stone',
-        description: 'Driver + 3 passenger four-wheeler.',
-        image: 'home-car-f2.png',
-        detailId: 'sun-13',
-        specs: [
-          { label: 'Top speed', value: '45km/h' },
-          { label: 'Range', value: '160km' },
-          { label: 'Seats', value: '1+3' }
-        ]
-      },
-      {
-        name: 'QSD-Lion',
-        description: 'Driver + 3 passenger four-wheeler.',
-        image: 'home-car-f3.png',
-        detailId: 'sun-13',
-        specs: [
-          { label: 'Top speed', value: '45km/h' },
-          { label: 'Range', value: '100km' },
-          { label: 'Seats', value: '1+3' }
-        ]
-      }
-    ]
-  },
-  {
     key: '2W Electric',
     icon: 'home-tab-2w.svg',
+    iconWidth: 33,
+    iconHeight: 20,
     cars: [
       {
         name: 'QSD-Red Rice',
         description: 'Electric two-wheeler for daily commuting.',
         image: 'home-car-w1.png',
-        detailId: 'sun-13',
+        detailId: 'qsd-red-rice',
         specs: [
           { label: 'Motor', value: '1 kW' },
           { label: 'Top Speed', value: '45km' },
@@ -202,7 +173,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-Edge',
         description: 'Electric two-wheeler for daily commuting.',
         image: 'home-car-w2.png',
-        detailId: 'sun-13',
+        detailId: 'qsd-edge',
         specs: [
           { label: 'Motor', value: '1 kW' },
           { label: 'Top Speed', value: '45km' },
@@ -213,7 +184,7 @@ const showcaseCategories: ShowcaseCategory[] = [
         name: 'QSD-U2',
         description: 'Electric two-wheeler for daily commuting.',
         image: 'home-car-w3.png',
-        detailId: 'sun-13',
+        detailId: 'qsd-u2',
         specs: [
           { label: 'Motor', value: '800W' },
           { label: 'Top Speed', value: '45km' },
@@ -254,8 +225,6 @@ const step = (direction: number) => {
       <h2 class="home-showcase__title">
         High-value electric vehicles, exclusive discounts on your order.
       </h2>
-      <img class="home-showcase__divider" :src="asset('home-divider.svg')" alt="" />
-
       <div class="home-showcase__tabs">
         <button
           v-for="category in showcaseCategories"
@@ -265,7 +234,14 @@ const step = (direction: number) => {
           :class="{ 'is-active': activeKey === category.key }"
           @click="selectCategory(category.key)"
         >
-          <img :src="asset(category.icon)" alt="" />
+          <span
+            class="home-showcase__tab-icon"
+            :style="{
+              width: `${category.iconWidth}px`,
+              height: `${category.iconHeight}px`,
+              '--tab-icon': `url(${asset(category.icon)})`
+            }"
+          />
           <span>{{ category.key }}</span>
         </button>
       </div>

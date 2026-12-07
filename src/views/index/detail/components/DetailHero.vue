@@ -43,7 +43,7 @@ const iconSet: Record<DetailHighlight['icon'], { main: Glyph; overlay?: Glyph }>
   },
   speed: {
     main: { src: 'detail-hl-speed-a.svg', width: 50, height: 41, left: 15, top: 16 },
-    overlay: { src: 'detail-hl-speed-b.svg', width: 13, height: 12, left: 21, top: 18 }
+    overlay: { src: 'detail-hl-speed-b.svg', width: 13, height: 12, left: 36, top: 34 }
   }
 }
 
@@ -69,7 +69,9 @@ const enquire = () => qsdStore.openInquiry()
   <section class="vd-hl">
     <div class="page-shell vd-hl__inner">
       <div class="vd-hl__media">
-        <button class="vd-hl__arrow vd-hl__arrow--prev" type="button" aria-label="Previous" />
+        <button class="vd-hl__arrow vd-hl__arrow--prev" type="button" aria-label="Previous">
+          <img :src="asset('detail-car-arrow.svg')" alt="" />
+        </button>
         <Swiper
           class="vd-hl__stage"
           :modules="swiperModules"
@@ -84,7 +86,9 @@ const enquire = () => qsdStore.openInquiry()
             </div>
           </SwiperSlide>
         </Swiper>
-        <button class="vd-hl__arrow vd-hl__arrow--next" type="button" aria-label="Next" />
+        <button class="vd-hl__arrow vd-hl__arrow--next" type="button" aria-label="Next">
+          <img :src="asset('detail-car-arrow.svg')" alt="" />
+        </button>
       </div>
 
       <div class="vd-hl__panel">

@@ -8,6 +8,8 @@ export const useQsdStore = defineStore('qsd', () => {
   const activeVehicleId = ref(vehicles[0].id)
   const inquiryOpen = ref(false)
   const dealerOpen = ref(false)
+  const videoUrl = ref('')
+  const videoOpen = ref(false)
 
   const activeVehicle = computed(() => {
     return vehicles.find((vehicle) => vehicle.id === activeVehicleId.value) ?? vehicles[0]
@@ -37,17 +39,31 @@ export const useQsdStore = defineStore('qsd', () => {
     dealerOpen.value = false
   }
 
+  const openVideo = (url: string) => {
+    videoUrl.value = url
+    videoOpen.value = true
+  }
+
+  const closeVideo = () => {
+    videoOpen.value = false
+    videoUrl.value = ''
+  }
+
   return {
     currentCategory,
     activeVehicleId,
     inquiryOpen,
     dealerOpen,
+    videoUrl,
+    videoOpen,
     activeVehicle,
     filteredVehicles,
     setActiveVehicle,
     openInquiry,
     closeInquiry,
     openDealer,
-    closeDealer
+    closeDealer,
+    openVideo,
+    closeVideo
   }
 })

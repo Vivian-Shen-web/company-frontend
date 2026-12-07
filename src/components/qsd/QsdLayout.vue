@@ -4,6 +4,7 @@ import QsdFloatActions from './QsdFloatActions.vue'
 import QsdFooter from './QsdFooter.vue'
 import QsdHeader from './QsdHeader.vue'
 import QsdInquiryModal from './QsdInquiryModal.vue'
+import QsdVideoModal from './QsdVideoModal.vue'
 
 defineOptions({
   name: 'QsdLayout'
@@ -21,6 +22,7 @@ defineOptions({
     </div>
     <QsdInquiryModal />
     <QsdDealerModal />
+    <QsdVideoModal />
     <QsdFloatActions />
   </div>
 </template>
