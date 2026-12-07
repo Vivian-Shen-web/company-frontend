@@ -56,7 +56,7 @@ const submitInquiry = async () => {
       vehicle: formState.vehicle,
       message: formState.message,
       company: '',
-      interest_type: 'inquiry'
+      interest_type: 'contact'
     })
   } catch {
     message.error('Something went wrong. Please try again.')
