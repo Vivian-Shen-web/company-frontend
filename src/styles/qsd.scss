@@ -121,6 +121,56 @@
   line-height: 1;
 }
 
+.nav-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.nav-social a {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.nav-social img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 1600px) {
+  .main-nav__inner {
+    gap: 20px;
+  }
+
+  .nav-social {
+    gap: 8px;
+  }
+
+  .nav-social a {
+    width: 24px;
+    height: 24px;
+  }
+
+  .main-nav .enquire-button {
+    width: 160px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .main-nav__inner {
+    gap: 12px;
+  }
+
+  .qsd-site .nav-link {
+    font-size: 15px;
+  }
+}
+
 .main-nav .enquire-button {
   display: inline-flex;
   align-items: center;
@@ -128,10 +178,10 @@
   gap: 10px;
   width: 182px;
   height: 44px;
-  margin-left: auto;
-  border: 1px solid #2d8193;
+  margin-left: 0;
+  border: 1px solid #f59a23;
   border-radius: 22px;
-  background: #2d8193;
+  background: #f59a23;
   color: #fff;
   font-size: 17px;
   font-weight: 700;
@@ -3152,11 +3202,11 @@
 .inquiry-chat {
   position: fixed;
   right: 26px;
-  bottom: 300px;
+  bottom: 20px;
   z-index: 40;
   display: flex;
   width: 330px;
-  max-height: calc(100vh - 340px);
+  max-height: calc(100vh - 40px);
   flex-direction: column;
   overflow: hidden;
   border-radius: 6px;
@@ -5633,4 +5683,79 @@
 .home-cta__whatsapp img {
   width: 34px;
   height: 34px;
+}
+
+.home-map {
+  padding: 70px 0 0;
+  background: #fff;
+}
+
+.home-map__title {
+  margin: 0;
+  color: #111;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 59px;
+  text-align: center;
+}
+
+.home-map__divider {
+  display: block;
+  width: 103px;
+  height: 7px;
+  margin: 12px auto 0;
+  background: #2d8193;
+}
+
+.home-map__search {
+  position: relative;
+  width: 607px;
+  margin: 30px auto 40px;
+}
+
+.home-map__search input {
+  display: block;
+  width: 100%;
+  height: 60px;
+  padding: 0 64px 0 28px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  background: #fff;
+  color: #333;
+  font-family: inherit;
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.home-map__search input:focus {
+  border-color: #2d8193;
+}
+
+.home-map__search button {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transform: translateY(-50%);
+  color: #333;
+  cursor: pointer;
+}
+
+.home-map__search button svg {
+  width: 26px;
+  height: 26px;
+}
+
+.home-map__frame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
 }

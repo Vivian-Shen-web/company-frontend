@@ -15,9 +15,9 @@ interface StoryCard {
 
 const stories: StoryCard[] = [
   {
-    title: 'Partnership Signing Ceremony',
+    title: 'Canton Fair Client Partnership',
     description:
-      'Formal cooperation agreement signed with distributor, laying a solid foundation for long-term market development.',
+      'New partnership sealed at Canton Fair. Together we deliver quality electric mobility solutions for India.',
     image: 'home-story-1.svg'
   },
   {
@@ -27,21 +27,55 @@ const stories: StoryCard[] = [
     image: 'home-story-2.svg'
   },
   {
+    title: 'Partnership Signing Ceremony',
+    description:
+      'Formal cooperation agreement signed with distributor, laying a solid foundation for long-term market development.',
+    image: 'home-story-3.svg'
+  },
+  {
     title: 'Canton Fair Client Partnership',
     description:
       'New partnership sealed at Canton Fair. Together we deliver quality electric mobility solutions for India.',
-    image: 'home-story-3.svg'
+    image: 'home-story-4.svg'
+  },
+  {
+    title: 'Overseas Buyer Discussion',
+    description:
+      'Face-to-face talks with overseas buyers at the exhibition. We discussed market demands and customized electric tricycle solutions.',
+    image: 'home-story-5.svg'
+  },
+  {
+    title: 'Partnership Signing Ceremony',
+    description:
+      'Formal cooperation agreement signed with distributor, laying a solid foundation for long-term market development.',
+    image: 'home-story-6.svg'
+  },
+  {
+    title: 'Indian Distributor Meeting',
+    description:
+      'We met Indian distributors at the fair, discussing electric tricycle cooperation and market development plans.',
+    image: 'home-story-7.svg'
+  },
+  {
+    title: 'Middle East Client Visit',
+    description:
+      'We welcomed customers from the Middle East at our booth. They learned about our EEC & CE certified electric tricycles and discussed purchase cooperation.',
+    image: 'home-story-8.svg'
+  },
+  {
+    title: 'Overseas Female Buyers',
+    description:
+      'Female overseas buyers visited our booth, recognized our EEC & CE certified electric tricycles and showed strong purchase intention.',
+    image: 'home-story-9.svg'
   }
 ]
 
-const offset = ref(0)
-
-const visibleStories = computed(() =>
-  stories.map((_, index) => stories[(index + offset.value) % stories.length])
-)
+const page = ref(0)
+const pageCount = computed(() => Math.ceil(stories.length / 3))
+const visibleStories = computed(() => stories.slice(page.value * 3, page.value * 3 + 3))
 
 const step = (direction: number) => {
-  offset.value = (offset.value + direction + stories.length) % stories.length
+  page.value = (page.value + direction + pageCount.value) % pageCount.value
 }
 </script>
 

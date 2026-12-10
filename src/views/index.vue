@@ -5,6 +5,7 @@ import CustomerStories from './index/components/CustomerStories.vue'
 import HeroSection from './index/components/HeroSection.vue'
 import HonorsSection from './index/components/HonorsSection.vue'
 import ManufacturingSection from './index/components/ManufacturingSection.vue'
+import MapSection from './index/components/MapSection.vue'
 import StatsStrip from './index/components/StatsStrip.vue'
 import VehicleShowcase from './index/components/VehicleShowcase.vue'
 import WorkshopSection from './index/components/WorkshopSection.vue'
@@ -24,5 +25,6 @@ defineOptions({
     <WorkshopSection />
     <HonorsSection />
     <CtaSection />
+    <MapSection />
   </QsdLayout>
 </template>
