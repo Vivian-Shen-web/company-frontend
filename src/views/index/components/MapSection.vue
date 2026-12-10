@@ -8,14 +8,13 @@ defineOptions({
 })
 
 const query = ref('')
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
-  siteContact.factoryAddress
-)}&output=embed`
+const factoryPoint = '39.769303,117.067112'
+const mapSrc = `https://www.google.com/maps?q=${factoryPoint}(Qianwang%20Industry%20Zone)&z=13&hl=en&gl=us&output=embed`
 
 const searchMap = () => {
   const target = query.value.trim() || siteContact.factoryAddress
   window.open(
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(target)}`,
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(target)}&hl=en`,
     '_blank',
     'noopener'
   )
