@@ -13,10 +13,10 @@ defineOptions({
 })
 
 const heroSlides = [
-  asset('home-hero-1.jpg'),
-  asset('home-hero-2.jpg'),
-  asset('home-hero-3.jpg'),
-  asset('home-hero-4.jpg')
+  asset('u6.gif'),
+  asset('home-hero-2.png'),
+  asset('home-hero-3.png'),
+  asset('home-hero-4.png')
 ]
 
 const swiperModules = [EffectFade, Navigation]
@@ -29,6 +29,7 @@ const swiperModules = [EffectFade, Navigation]
       :modules="swiperModules"
       effect="fade"
       :loop="true"
+      :autoplay="false"
       :speed="600"
       :navigation="true"
     >

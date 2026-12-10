@@ -202,6 +202,40 @@ const toggleBrochureCategory = (name: string) => {
         <RouterLink class="nav-link" to="/shorts">Shorts</RouterLink>
         <RouterLink class="nav-link" to="/contact">Contact us</RouterLink>
         <button class="nav-link" type="button" @click="qsdStore.openDealer">Become a Dealer</button>
+        <div class="nav-social">
+          <a
+            :href="siteContact.socials.facebook"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+          >
+            <img :src="asset('social-facebook.svg')" alt="Facebook" />
+          </a>
+          <a
+            :href="siteContact.socials.instagram"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+          >
+            <img :src="asset('social-instagram.svg')" alt="Instagram" />
+          </a>
+          <a
+            :href="siteContact.socials.youtube"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="YouTube"
+          >
+            <img :src="asset('social-youtube.svg')" alt="YouTube" />
+          </a>
+          <a
+            :href="siteContact.socials.linkedin"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <img :src="asset('social-linkedin.svg')" alt="LinkedIn" />
+          </a>
+        </div>
         <button class="enquire-button" type="button" @click="qsdStore.openInquiry">
           Enquire Now
           <ArrowRightOutlined />

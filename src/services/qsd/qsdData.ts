@@ -35,6 +35,12 @@ const qsdJpgAssets = import.meta.glob('../../assets/img/*.jpg', {
   import: 'default'
 }) as Record<string, string>
 
+const qsdGifAssets = import.meta.glob('../../assets/img/*.gif', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+}) as Record<string, string>
+
 const qsdSvgAssets = import.meta.glob('../../assets/icons/*.svg', {
   eager: true,
   query: '?url',
@@ -51,6 +57,7 @@ export const asset = (name: string) => {
   if (name.endsWith('.png')) return qsdPngAssets[`../../assets/img/${name}`] || ''
   if (name.endsWith('.webp')) return qsdWebpAssets[`../../assets/img/${name}`] || ''
   if (name.endsWith('.jpg')) return qsdJpgAssets[`../../assets/img/${name}`] || ''
+  if (name.endsWith('.gif')) return qsdGifAssets[`../../assets/img/${name}`] || ''
   if (name.endsWith('.svg')) {
     return (
       qsdImgSvgAssets[`../../assets/img/${name}`] ||
@@ -454,6 +461,7 @@ export const siteContact = {
   socials: {
     facebook: 'https://www.facebook.com/jeff.cao.507',
     instagram: 'https://www.instagram.com/jeff_e_rickshaw_/',
+    linkedin: 'https://www.linkedin.com/company/qspower-group-co-limited/',
     youtube: 'https://www.youtube.com/@JeffCao688'
   }
 }

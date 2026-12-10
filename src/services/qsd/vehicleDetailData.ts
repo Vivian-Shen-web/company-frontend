@@ -248,7 +248,7 @@ export const detailContent: Record<string, VehicleDetailContent> = {
     heroImage: asset('sun-cargo.png'),
     heroDescription:
       'A rugged electric cargo tricycle built for heavy-duty urban & rural haulage. It delivers powerful traction, solid durability and excellent load capacity.',
-    carImages: [1, 2, 3, 4].map((n) => asset(`detail-sun-cargo-car-${n}.png`)),
+    carImages: [1, 2, 3].map((n) => asset(`detail-sun-cargo-car-${n}.png`)),
     highlights: [
       { label: 'Motor', value: '60V 4kW', icon: 'motor' },
       { label: 'Range', value: '100 km', icon: 'range' },

@@ -71,6 +71,14 @@ const vehicleIds: Record<string, string> = {
             >
               <img :src="asset('social-youtube.svg')" alt="YouTube" />
             </a>
+            <a
+              :href="siteContact.socials.linkedin"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <img :src="asset('social-linkedin.svg')" alt="LinkedIn" />
+            </a>
           </div>
           <div class="home-footer__contact">
             <a :href="`mailto:${siteContact.email}`">
