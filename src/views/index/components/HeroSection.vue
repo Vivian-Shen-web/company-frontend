@@ -13,7 +13,7 @@ defineOptions({
 })
 
 const heroSlides = [
-  asset('u6.gif'),
+  asset('u6-hero-overlay.webp'),
   asset('home-hero-2.png'),
   asset('home-hero-3.png'),
   asset('home-hero-4.png')
