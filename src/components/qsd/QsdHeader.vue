@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowRightOutlined, DownloadOutlined, DownOutlined } from '@ant-design/icons-vue'
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import { asset, siteContact } from '@/services/qsd/qsdData'
 import { useQsdStore } from '@/stores/modules/qsd'
@@ -56,6 +56,32 @@ const vehicleMenuItems = computed(() => vehicleMenuGroups[activeVehicleMenu.valu
 const goMenuVehicle = (id: string) => {
   goDetail(id)
 }
+
+/* ---------------- 移动端抽屉 ---------------- */
+const route = useRoute()
+const mobileNavOpen = ref(false)
+const mobileVehiclesOpen = ref(false)
+
+const toggleMobileNav = () => {
+  mobileNavOpen.value = !mobileNavOpen.value
+}
+
+const closeMobileNav = () => {
+  mobileNavOpen.value = false
+}
+
+watch(
+  () => route.fullPath,
+  () => closeMobileNav()
+)
+
+watch(mobileNavOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+})
 
 const brochureCategories = [
   { name: '3W Passenger', models: ['SUN 1+3'] },
@@ -155,6 +181,17 @@ const toggleBrochureCategory = (name: string) => {
         <RouterLink class="logo-button" to="/">
           <img :src="asset('qsd-logo.png')" alt="QSD" />
         </RouterLink>
+        <button
+          class="nav-burger"
+          type="button"
+          aria-label="Open menu"
+          :aria-expanded="mobileNavOpen"
+          @click="toggleMobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <RouterLink class="nav-link" to="/">Home</RouterLink>
         <RouterLink class="nav-link" to="/about">About us</RouterLink>
         <a-dropdown
@@ -242,5 +279,123 @@ const toggleBrochureCategory = (name: string) => {
         </button>
       </div>
     </nav>
+
+    <div class="mobile-nav" :class="{ 'is-open': mobileNavOpen }">
+      <div class="mobile-nav__head">
+        <RouterLink class="mobile-nav__logo" to="/" @click="closeMobileNav">
+          <img :src="asset('qsd-logo.png')" alt="QSD" />
+        </RouterLink>
+        <button
+          class="mobile-nav__close"
+          type="button"
+          aria-label="Close menu"
+          @click="closeMobileNav"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="mobile-nav__body">
+        <RouterLink class="mobile-nav__link" to="/" @click="closeMobileNav">Home</RouterLink>
+        <RouterLink class="mobile-nav__link" to="/about" @click="closeMobileNav"
+          >About us</RouterLink
+        >
+
+        <button
+          class="mobile-nav__link"
+          type="button"
+          :aria-expanded="mobileVehiclesOpen"
+          @click="mobileVehiclesOpen = !mobileVehiclesOpen"
+        >
+          Vehicles
+          <DownOutlined class="chevron" :class="{ 'is-open': mobileVehiclesOpen }" />
+        </button>
+        <div v-show="mobileVehiclesOpen" class="mobile-nav__sub">
+          <div
+            v-for="(items, category) in vehicleMenuGroups"
+            :key="category"
+            class="mobile-nav__sub-group"
+          >
+            <p class="mobile-nav__sub-title">{{ category }}</p>
+            <button
+              v-for="item in items"
+              :key="item.id"
+              class="mobile-nav__sub-link"
+              type="button"
+              @click="goMenuVehicle(item.id)"
+            >
+              {{ item.label }}
+            </button>
+          </div>
+        </div>
+
+        <RouterLink class="mobile-nav__link" to="/factory" @click="closeMobileNav"
+          >R&amp;D</RouterLink
+        >
+        <RouterLink class="mobile-nav__link" to="/blog" @click="closeMobileNav">Blogs</RouterLink>
+        <RouterLink class="mobile-nav__link" to="/shorts" @click="closeMobileNav"
+          >Shorts</RouterLink
+        >
+        <RouterLink class="mobile-nav__link" to="/contact" @click="closeMobileNav"
+          >Contact us</RouterLink
+        >
+        <button
+          class="mobile-nav__link"
+          type="button"
+          @click="
+            qsdStore.openDealer()
+            closeMobileNav()
+          "
+        >
+          Become a Dealer
+        </button>
+
+        <div class="mobile-nav__social">
+          <a
+            :href="siteContact.socials.facebook"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+          >
+            <img :src="asset('social-facebook.svg')" alt="Facebook" />
+          </a>
+          <a
+            :href="siteContact.socials.instagram"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+          >
+            <img :src="asset('social-instagram.svg')" alt="Instagram" />
+          </a>
+          <a
+            :href="siteContact.socials.youtube"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="YouTube"
+          >
+            <img :src="asset('social-youtube.svg')" alt="YouTube" />
+          </a>
+          <a
+            :href="siteContact.socials.linkedin"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <img :src="asset('social-linkedin.svg')" alt="LinkedIn" />
+          </a>
+        </div>
+
+        <button
+          class="mobile-nav__cta"
+          type="button"
+          @click="
+            qsdStore.openInquiry()
+            closeMobileNav()
+          "
+        >
+          Enquire Now
+        </button>
+      </nav>
+    </div>
   </header>
 </template>

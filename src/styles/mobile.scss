@@ -1,0 +1,962 @@
+/* ==========================================================================
+   移动端适配层（方案 A：一套组件 + 覆盖层）
+   - 所有覆盖都写在 @media (max-width: 1199px) 内，PC 端样式一行不改
+   - 新增的移动端专用节点（汉堡按钮 / 抽屉）默认隐藏，仅移动端显示
+   - 断点：<=1199px 移动端；<=767px 手机细分
+   ========================================================================== */
+
+.nav-burger,
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  /* ---------------------------------------------------------------------
+     1. 字号 / 间距 token
+     --------------------------------------------------------------------- */
+  .qsd-site {
+    --fs-display: clamp(30px, 8.4vw, 42px);
+    --fs-h1: clamp(26px, 7vw, 34px);
+    --fs-h2: clamp(21px, 5.6vw, 27px);
+    --fs-h3: clamp(18px, 4.4vw, 21px);
+    --fs-body: 0.9375rem;
+    --fs-small: 0.8125rem;
+    --fs-btn: 0.9375rem;
+    --gutter: 16px;
+    --section-gap: 56px;
+  }
+
+  /* ---------------------------------------------------------------------
+     2. 布局壳复位：去掉 PC 的 1200px 最小宽度与内层滚动
+     --------------------------------------------------------------------- */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .qsd-site {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .qsd-scroll {
+    overflow: visible;
+  }
+
+  .page-shell {
+    width: 100%;
+    max-width: none;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  main > section,
+  .qsd-site .detail-section {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+  }
+
+  /* ---------------------------------------------------------------------
+     3. 通用排版
+     --------------------------------------------------------------------- */
+  .qsd-site h1 {
+    font-size: var(--fs-display);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .qsd-site h2 {
+    font-size: var(--fs-h2);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .qsd-site h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+  }
+
+  .qsd-site p,
+  .qsd-site li {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  .qsd-site .eyebrow,
+  .qsd-site small,
+  .qsd-site .spec-label,
+  .qsd-site .home-showcase__spec-label {
+    font-size: var(--fs-small);
+    letter-spacing: 0.04em;
+  }
+
+  .qsd-site .primary-pill,
+  .qsd-site .ghost-pill,
+  .qsd-site .enquire-button,
+  .qsd-site .modal-submit,
+  .qsd-site .nav-link {
+    font-size: var(--fs-btn);
+    min-height: 44px;
+  }
+
+  /* 图片不再按 PC 的固定宽度撑破容器 */
+  .qsd-site img {
+    max-width: 100%;
+  }
+
+  /* iOS 聚焦放大：表单控件不得小于 16px */
+  .qsd-site input,
+  .qsd-site textarea,
+  .qsd-site select,
+  .qsd-site .ant-input,
+  .qsd-site .ant-select-selection-search-input {
+    font-size: 16px !important;
+  }
+
+  /* ---------------------------------------------------------------------
+     4. 顶部信息条 + 主导航
+     --------------------------------------------------------------------- */
+  .top-contact {
+    display: none;
+  }
+
+  .main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: 64px;
+  }
+
+  .main-nav__inner {
+    width: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .qsd-site .logo-button img {
+    width: 96px;
+    height: auto;
+  }
+
+  .main-nav .nav-link,
+  .main-nav .nav-social,
+  .main-nav .enquire-button {
+    display: none;
+  }
+
+  .nav-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+  }
+
+  .nav-burger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  /* ---------------------------------------------------------------------
+     5. 移动端抽屉菜单
+     --------------------------------------------------------------------- */
+  .mobile-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: #03182d;
+    color: #fff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    margin-bottom: 8px;
+  }
+
+  .mobile-nav__logo img {
+    width: 96px;
+    height: auto;
+  }
+
+  .mobile-nav__close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .mobile-nav__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-nav__link,
+  .mobile-nav__sub-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav__link .chevron {
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-nav__link .chevron.is-open {
+    transform: rotate(180deg);
+  }
+
+  .mobile-nav__sub {
+    padding: 8px 0 12px;
+  }
+
+  .mobile-nav__sub-group + .mobile-nav__sub-group {
+    margin-top: 12px;
+  }
+
+  .mobile-nav__sub-title {
+    margin: 0 0 4px;
+    color: #04bdd2;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mobile-nav__sub-link {
+    min-height: 44px;
+    border-bottom: 0;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .mobile-nav__cta {
+    margin-top: 20px;
+    min-height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: #04bdd2;
+    color: #03182d;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-nav__social {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .mobile-nav__social img {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* ---------------------------------------------------------------------
+     6. 首页 Hero
+     --------------------------------------------------------------------- */
+  .home-hero {
+    height: clamp(420px, 72vh, 620px);
+  }
+
+  .home-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .home-hero__swiper,
+  .home-hero .swiper,
+  .home-hero .swiper-slide {
+    height: 100%;
+  }
+
+  /* ---------------------------------------------------------------------
+     7. 数据条：4 列改 2×2
+     --------------------------------------------------------------------- */
+  .home-stats__inner {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .home-stat__divider {
+    display: none;
+  }
+
+  /* ---------------------------------------------------------------------
+     8. 页脚
+     --------------------------------------------------------------------- */
+  .home-footer__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .home-footer__brand img {
+    width: 150px;
+    height: auto;
+  }
+
+  .home-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  /* ---------------------------------------------------------------------
+     9. 弹窗与浮层
+     --------------------------------------------------------------------- */
+  .inquiry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .modal-submit {
+    width: 100%;
+  }
+
+  .brochure-menu,
+  .inquiry-chat {
+    width: min(360px, calc(100vw - 32px));
+  }
+
+  .inquiry-chat__submit {
+    width: 100%;
+  }
+
+  .video-modal__player--portrait {
+    width: min(420px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 767px) {
+  .qsd-site {
+    --fs-display: clamp(28px, 9vw, 36px);
+    --fs-h1: clamp(24px, 7.6vw, 30px);
+    --gutter: 14px;
+    --section-gap: 44px;
+  }
+
+  .home-hero {
+    height: clamp(360px, 58vh, 480px);
+  }
+
+  .home-footer__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   首页各区块竖排：固定 px 宽度 / 3 列网格统一收成单列
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  /* 车型展示：3 列 465px -> 单列 */
+  .home-showcase__body {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .home-showcase__cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    justify-content: stretch;
+  }
+
+  .home-showcase__card {
+    height: auto;
+    padding-bottom: 24px;
+  }
+
+  .home-showcase__figure {
+    height: 280px;
+    padding-top: 0;
+  }
+
+  .home-showcase__figure img {
+    max-width: 100%;
+    max-height: 260px;
+  }
+
+  .home-showcase__info {
+    padding: 0 20px;
+  }
+
+  .home-showcase__info h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+  }
+
+  .home-showcase__info p {
+    margin-top: 8px;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .home-showcase__specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .home-showcase__spec {
+    height: 84px;
+    gap: 6px;
+  }
+
+  .home-showcase__spec strong {
+    font-size: 1rem;
+  }
+
+  .home-showcase__spec span {
+    font-size: var(--fs-small);
+  }
+
+  .home-showcase__more {
+    position: static;
+    display: inline-block;
+    margin: 18px 20px 0;
+    font-size: var(--fs-body);
+  }
+
+  .qsd-site .home-showcase__arrow {
+    display: none;
+  }
+
+  /* 客户故事：3 列 490px -> 单列 */
+  .home-stories__body {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .home-stories__cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .home-stories__subtitle,
+  .home-stories__divider {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-story__image {
+    height: 220px;
+  }
+
+  .qsd-site .home-stories__arrow {
+    display: none;
+  }
+
+  /* 车间 / 工厂：3 列 540px -> 单列 */
+  .home-workshops__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+    justify-content: stretch;
+  }
+
+  .home-workshop__image {
+    height: 180px;
+  }
+
+  /* 制造区块：固定 699px 高 + 606px 文案宽 */
+  .home-manufacturing {
+    height: auto;
+    padding: 56px 0;
+  }
+
+  .home-manufacturing__copy {
+    width: 100%;
+  }
+
+  /* 地图：搜索框 607px + 560px 高 */
+  .home-map__search {
+    width: 100%;
+  }
+
+  .home-map__search button {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .home-map__frame {
+    height: 300px;
+  }
+
+  .home-map__divider,
+  .home-cta__divider {
+    display: none;
+  }
+
+  .qsd-site .home-cta__whatsapp {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   关于我们
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .about-intro__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .about-intro__image {
+    height: 300px;
+  }
+
+  .about-intro__points,
+  .about-drive__points {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .about-driving__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .about-driving__icon {
+    width: 88px;
+    height: 88px;
+  }
+
+  .about-why__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .about-journey__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .about-journey__image {
+    width: 100%;
+    height: 160px;
+  }
+
+  .about-journey__year {
+    position: static;
+    width: auto;
+    margin-bottom: 8px;
+  }
+
+  .about-journey__list::before,
+  .about-journey__dot,
+  .about-journey__tick {
+    display: none;
+  }
+
+  .about-rule,
+  .about-intro__play {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Factory / R&D
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .factory-design,
+  .factory-excellence__inner,
+  .factory-oem__inner,
+  .factory-why__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .factory-design__intro {
+    width: 100%;
+  }
+
+  .factory-design__points,
+  .factory-capacity ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .factory-process__line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .factory-process__line::before,
+  .factory-step-arrow {
+    display: none;
+  }
+
+  .factory-step-icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .factory-why article + article::before {
+    display: none;
+  }
+
+  .qsd-site .factory-outline-btn,
+  .qsd-site .factory-oem__actions .whatsapp-pill {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .contact-section,
+  .contact-oem {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .contact-next__grid,
+  .contact-info,
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .contact-oem button {
+    width: 100%;
+  }
+
+  .contact-form textarea.ant-input {
+    height: 140px !important;
+  }
+
+  .contact-next h2::after {
+    width: 72px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Blog（列表 + 详情）
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .blog-body,
+  .blog-detail-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .blog-article figure img,
+  .blog-article figcaption {
+    width: 100%;
+  }
+
+  .blog-contact__button {
+    width: 100%;
+  }
+
+  .blog-sidebar,
+  .blog-aside {
+    order: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shorts
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .shorts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .short-card__media {
+    height: auto;
+    aspect-ratio: 3 / 5;
+  }
+
+  .shorts-cta__card {
+    height: auto;
+    padding: 24px;
+  }
+
+  .qsd-site .shorts-cta__btn {
+    width: min(249px, 100%);
+  }
+}
+
+@media (max-width: 420px) {
+  .shorts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   车辆详情页（vd-* 新体系 + 兼容旧 detail-* 类名）
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .vd-page .vd-hero {
+    height: auto;
+    min-height: 420px;
+    padding: 24px 0 40px;
+  }
+
+  .vd-page .vd-hl,
+  .vd-page .vd-hl__media {
+    height: auto;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Swiper 容器必须有明确宽度，否则 slide 宽度会算出天文数字导致横向溢出 */
+  .vd-page .vd-hl__stage {
+    width: 100%;
+    max-width: 100%;
+    height: 260px;
+  }
+
+  .vd-page .vd-hl__stage .swiper-wrapper {
+    width: 100%;
+  }
+
+  .vd-page .vd-hl__stage .swiper-slide {
+    width: 100% !important;
+  }
+
+  .vd-page .vd-hl__image,
+  .vd-page .vd-hl__image img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+  }
+
+  .vd-page .vd-hl__tiles,
+  .vd-page .vd-specs__grid,
+  .vd-page .vd-benefits__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .vd-page .vd-hl__enquire,
+  .vd-page .vd-hl__panel {
+    width: 100%;
+  }
+
+  .vd-page .vd-route__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .vd-page .vd-route__divider {
+    display: none;
+  }
+
+  .vd-page .vd-faq {
+    width: 100%;
+  }
+
+  .vd-page .vd-stories__carousel {
+    width: 100%;
+  }
+
+  .vd-page .vd-benefit,
+  .vd-page .vd-story {
+    height: auto;
+    padding-bottom: 20px;
+  }
+
+  .vd-page .vd-benefit__image {
+    width: 100%;
+  }
+
+  .vd-page .vd-cta__btn {
+    width: min(249px, 100%);
+  }
+
+  /* 旧详情页类名兜底 */
+  .detail-banner {
+    height: auto;
+    padding: 32px 0 40px;
+  }
+
+  .detail-banner__copy,
+  .detail-panel,
+  .detail-section-subtitle,
+  .testimonial-card {
+    width: 100%;
+  }
+
+  .detail-panel__tiles,
+  .detail-route-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .spec-grid,
+  .benefits-grid,
+  .stories-grid,
+  .feedback-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .benefit-card,
+  .vehicle-card {
+    height: auto;
+  }
+
+  .benefit-card__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .manufacture-section {
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .manufacture-content p:not(.eyebrow),
+  .cta-section p {
+    width: 100%;
+  }
+
+  .stats-strip {
+    height: auto;
+    padding: 24px 0;
+  }
+
+  .stats-strip .stat-card {
+    width: 100%;
+  }
+
+  .showcase-panel,
+  .vehicle-menu,
+  .vehicle-menu .vehicle-menu__side,
+  .small-menu {
+    width: 100%;
+  }
+
+  .vehicle-menu__grid,
+  .showcase-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dealer / Service 定位页
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .qsd-locator__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qsd-locator__hero {
+    height: clamp(200px, 32vh, 320px);
+    object-fit: cover;
+  }
+
+  .qsd-locator__search,
+  .qsd-locator__autocomplete {
+    width: 100%;
+  }
+
+  .qsd-locator__cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .qsd-locator__quote,
+  .qsd-locator__dealer {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   对比页：表格在容器内横向滚动，不撑破页面
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .table-section {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-section .ant-table-content,
+  .table-section .ant-table-body {
+    overflow-x: auto !important;
+  }
+
+  .table-section .ant-table {
+    min-width: 640px;
+  }
+
+  .compare-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .compare-actions > * {
+    width: 100%;
+  }
+}
+
+

@@ -98,7 +98,7 @@ watch(
       <div ref="autocompleteRef" class="qsd-locator__autocomplete"></div>
     </div>
     <div class="mx-auto mt-10 w-full max-w-[1200px] px-4">
-      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div class="qsd-locator__grid grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div
           class="h-[clamp(320px,40vw,540px)] overflow-hidden rounded-xl border border-[#e5e7eb] bg-[#f3f4f6]"
         >
